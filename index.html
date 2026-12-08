@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeBzh — Création de sites web à Rennes et en Bretagne</title>
+  <meta name="description" content="CodeBzh crée des sites internet sur mesure pour professionnels et particuliers à Rennes et en Bretagne. Design soigné, code propre, SEO local inclus. Devis gratuit." />
+  <link rel="canonical" href="https://codebzh.fr" />
+  <meta name="robots" content="index, follow" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://codebzh.fr" />
+  <meta property="og:title" content="CodeBzh — Création de sites web à Rennes et en Bretagne" />
+  <meta property="og:description" content="CodeBzh crée des sites internet sur mesure pour professionnels et particuliers à Rennes et en Bretagne. Design soigné, code propre, SEO local inclus. Devis gratuit." />
+  <meta property="og:image" content="https://codebzh.fr/og-image.png" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="CodeBzh" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CodeBzh — Création de sites web à Rennes et en Bretagne" />
+  <meta name="twitter:description" content="Création de sites internet sur mesure à Rennes. Design soigné, code propre, SEO local inclus." />
+  <meta name="twitter:image" content="https://codebzh.fr/og-image.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "CodeBzh",
+    "description": "Création de sites internet sur mesure pour professionnels et particuliers à Rennes et en Bretagne. Design soigné, code propre, SEO local inclus.",
+    "url": "https://codebzh.fr",
+    "email": "contact@codebzh.fr",
+    "telephone": "+33-2-30-96-41-67",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+33-2-30-96-41-67",
+      "email": "contact@codebzh.fr",
+      "contactType": "customer service",
+      "availableLanguage": "French",
+      "areaServed": "FR"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Tony Averty"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rennes",
+      "addressRegion": "Bretagne",
+      "postalCode": "35000",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "48.1173",
+      "longitude": "-1.6778"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Rennes"
+      },
+      {
+        "@type": "State",
+        "name": "Bretagne"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services web CodeBzh",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site vitrine" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site web avec back-office" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Référencement local SEO" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maintenance et hébergement web" } }
+      ]
+    },
+    "priceRange": "€€",
+    "openingHours": "Mo-Fr 09:00-18:00",
+    "sameAs": [
+      "https://tony-averty.dev"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header" id="header" role="banner">
+    <div class="container header__inner">
+      <!-- Logo : remplacer le SVG par l'image officielle quand disponible en PNG/SVG transparent -->
+      <a href="#accueil" class="logo" aria-label="CodeBzh — retour à l'accueil">
+        <svg class="logo__icon" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" width="32" height="35" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-h" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+              <stop offset="0%" stop-color="#541388"/>
+              <stop offset="50%" stop-color="#D90368"/>
+              <stop offset="100%" stop-color="#FFD400"/>
+            </linearGradient>
+          </defs>
+          <path d="M3,0 L22,0 Q37,0 37,10 Q37,20 26,22 Q40,24 40,35 Q40,48 22,48 L3,48 Z" fill="url(#lg-h)"/>
+          <path d="M10,8 L10,36 L15,30 L18,38 L21.5,36 L18.5,28 L28,28 Z" fill="rgba(20,5,35,0.82)"/>
+        </svg>
+        <span class="logo__text">CodeBzh</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav__list" role="list">
+          <li><a href="#accueil" class="nav__link">Accueil</a></li>
+          <li><a href="#services" class="nav__link">Services</a></li>
+          <li><a href="#pourquoi" class="nav__link">Pourquoi CodeBzh</a></li>
+          <li id="nav-realisations" hidden><a href="#realisations" class="nav__link">Réalisations</a></li>
+          <li><a href="#faq" class="nav__link">FAQ</a></li>
+        </ul>
+        <a href="#contact" class="btn btn--primary nav__cta">Devis gratuit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
+      <span class="hero__deco" aria-hidden="true">WEB</span>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__badge">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <circle cx="5" cy="5" r="5" fill="#FFD400" opacity="0.25"/>
+              <circle cx="5" cy="5" r="2.5" fill="#FFD400"/>
+            </svg>
+            Agence web &middot; Rennes &amp; Bretagne
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="h1-line"><span class="h1-line__inner">Votre site internet,</span></span>
+            <span class="h1-line"><span class="h1-line__inner">conçu pour <em>attirer de vrais clients.</em></span></span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Un site bien fait ne sert pas juste à exister en ligne. Il travaille pour vous : il convainc, il rassure, et il fait remonter votre activité sur Google — là où vos clients cherchent.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary btn--lg btn--arrow">
+              Demander un devis gratuit
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#services" class="btn btn--ghost btn--lg">Voir les services</a>
+          </div>
+
+          <ul class="hero__trust" role="list" aria-label="Points forts">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 4" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              SEO inclus
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 4" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sur mesure
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 4" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Réponse sous 24h
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span class="ticker__item">Site vitrine</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">SEO local Rennes</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Design sur mesure</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Code propre</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Hébergement France</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Devis gratuit</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Réponse sous 24h</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Site responsive</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Bretagne</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">E-commerce</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Refonte de site</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Back-office sur mesure</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Maintenance & SSL</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Performance Lighthouse</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Accessibilité W3C</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Google Business</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Copywriting orienté conversion</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Accompagnement humain</span><span class="ticker__sep">✦</span>
+        <!-- Duplicate (loop) -->
+        <span class="ticker__item">Site vitrine</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">SEO local Rennes</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Design sur mesure</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Code propre</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Hébergement France</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Devis gratuit</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Réponse sous 24h</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Site responsive</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Bretagne</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">E-commerce</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Refonte de site</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Back-office sur mesure</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Maintenance & SSL</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Performance Lighthouse</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Accessibilité W3C</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Google Business</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Copywriting orienté conversion</span><span class="ticker__sep">✦</span>
+        <span class="ticker__item">Accompagnement humain</span><span class="ticker__sep">✦</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         VALUE PROPOSITION
+    ============================================================ -->
+    <section class="value" id="valeur" aria-labelledby="value-title">
+      <div class="container">
+        <div class="value__header reveal">
+          <h2 class="value__title" id="value-title">
+            Un site internet, c'est votre premier commercial.<br />
+            <span>Autant qu'il soit efficace.</span>
+          </h2>
+          <div class="value__prose">
+            <p>
+              Quand un client potentiel cherche votre activité sur Google, il compare. Il regarde votre site en quelques secondes et décide si vous méritez son attention. Un site mal conçu, lent ou introuvable, c'est un client perdu avant même qu'il ait décroché son téléphone.
+            </p>
+            <p>
+              Chez CodeBzh, chaque site est conçu avec un objectif précis : générer des contacts, des appels et des demandes de devis. Pas juste être présent. Être visible, crédible et convaincant — au bon endroit, au bon moment.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat-card">
+            <div class="stat-card__number" data-count="93" data-suffix="%">93%</div>
+            <div class="stat-card__label">des expériences en ligne commencent par une recherche Google</div>
+            <div class="stat-card__source">
+              <a
+                href="https://danielbianchini.co.uk/10-stats-to-justify-seo/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source : Daniel Bianchini — SEO Statistics
+              </a>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number" data-count="46" data-suffix="%">46%</div>
+            <div class="stat-card__label">des utilisateurs évaluent la crédibilité d’un site en partie sur son design visuel.</div>
+            <div class="stat-card__source">
+              <a
+                href="https://simson.net/ref/2002/stanfordPTL.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Stanford Web Credibility Research
+              </a>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number">53%</div>
+            <div class="stat-card__label">des visites mobiles sont abandonnées si une page met plus de 3 secondes à charger.</div>
+            <div class="stat-card__source">
+              <a
+                href="https://blog.google/products-and-platforms/products/ads/speed-scorecard-impact-calculator/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Data, 2016
+              </a>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="value__cta reveal">
+          <a href="#contact" class="btn btn--primary">Discutons de votre projet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES
+    ============================================================ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="services-title">Ce que je crée pour vous</h2>
+          <p class="section-subtitle">Chaque projet est différent. Voici les types de prestations que je propose.</p>
+        </div>
+
+        <div class="services__grid">
+
+          <!-- Service 1 : Site vitrine (featured) -->
+          <article class="service-card service-card--featured reveal" data-num="01" aria-labelledby="svc-vitrine-title">
+            <div class="service-card__badge">Le plus demandé</div>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="6" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 14h36" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8" cy="10" r="1.5" fill="currentColor"/>
+                <circle cx="13" cy="10" r="1.5" fill="currentColor"/>
+                <circle cx="18" cy="10" r="1.5" fill="currentColor"/>
+                <rect x="8" y="19" width="10" height="2" rx="1" fill="currentColor"/>
+                <rect x="8" y="24" width="16" height="2" rx="1" fill="currentColor"/>
+                <rect x="8" y="29" width="12" height="2" rx="1" fill="currentColor"/>
+                <rect x="24" y="19" width="10" height="14" rx="2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" id="svc-vitrine-title">Site vitrine</h3>
+            <p class="service-card__desc">Un site professionnel pour présenter votre activité, convaincre vos visiteurs et convertir en contacts réels.</p>
+            <ul class="service-card__features" role="list">
+              <li>Design sur mesure adapté à votre secteur</li>
+              <li>Optimisé pour Google (SEO local inclus)</li>
+              <li>Rapide, sécurisé, responsive</li>
+              <li>Formulaire de contact opérationnel</li>
+              <li>Intégration Google Maps si besoin</li>
+              <li>Accompagnement à la mise en ligne</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline btn--full service-card__cta">Demander un devis</a>
+          </article>
+
+          <!-- Service 2 : Site + backoffice -->
+          <article class="service-card reveal" data-num="02" aria-labelledby="svc-back-title">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="4" width="36" height="32" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 14h36" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 4v36" stroke="currentColor" stroke-width="2"/>
+                <rect x="18" y="19" width="14" height="4" rx="1" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="18" y="26" width="10" height="4" rx="1" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="7" cy="20" r="2" fill="currentColor"/>
+                <circle cx="7" cy="27" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" id="svc-back-title">Site + interface d'administration</h3>
+            <p class="service-card__desc">Pour les projets où vous gérez du contenu : actualités, catalogue, équipe, tarifs. Un back-office simple et accessible.</p>
+            <ul class="service-card__features" role="list">
+              <li>Interface d'administration sur mesure</li>
+              <li>Gestion de contenu sans coder</li>
+              <li>Droits d'accès configurables</li>
+              <li>Formation à l'utilisation incluse</li>
+              <li>Compatible WordPress, Strapi ou sur mesure</li>
+            </ul>
+            <a href="#contact" class="link-arrow service-card__cta-link">Discutons de votre projet <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Service 3 : Référencement local -->
+          <article class="service-card reveal" data-num="03" aria-labelledby="svc-seo-title">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 4C20 4 14 12 14 20s6 16 6 16" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 4c0 0 6 8 6 16s-6 16-6 16" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 20h32" stroke="currentColor" stroke-width="2"/>
+                <path d="M5.5 13h29M5.5 27h29" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" id="svc-seo-title">Référencement local SEO</h3>
+            <p class="service-card__desc">Inclus dans chaque projet. Votre site est conçu dès le départ pour être visible sur Google dans votre zone d'activité.</p>
+            <ul class="service-card__features" role="list">
+              <li>Structure HTML optimisée pour Google</li>
+              <li>Balises title, H1, meta description ciblées</li>
+              <li>Contenu pensé pour les recherches locales</li>
+              <li>Fiche Google Business optimisée (option)</li>
+              <li>Vitesse de chargement optimisée</li>
+            </ul>
+            <a href="#contact" class="link-arrow service-card__cta-link">En savoir plus <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Service 4 : Maintenance & hébergement -->
+          <article class="service-card reveal" data-num="04" aria-labelledby="svc-maint-title">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 4l14.4 8.4v15.2L20 36 5.6 27.6V12.4L20 4z" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 4v32M5.6 12.4l14.4 8M34.4 12.4L20 20.4" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 17v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" id="svc-maint-title">Maintenance &amp; hébergement</h3>
+            <p class="service-card__desc">Votre site reste à jour, sécurisé et en ligne. Je m'occupe de la technique pour que vous vous concentriez sur votre métier.</p>
+            <ul class="service-card__features" role="list">
+              <li>Hébergement performant (France)</li>
+              <li>Mises à jour régulières</li>
+              <li>Sauvegardes automatiques</li>
+              <li>Certificat SSL inclus</li>
+              <li>Support en cas de problème</li>
+            </ul>
+            <a href="#contact" class="link-arrow service-card__cta-link">En savoir plus <span aria-hidden="true">→</span></a>
+          </article>
+
+        </div>
+
+        <div class="services__note reveal">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="#541388" stroke-width="1.5"/>
+            <path d="M10 9v5M10 7h.01" stroke="#541388" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Tous les projets sont sur devis. Je n'affiche pas de tarifs fixes car chaque site est différent — la taille, le secteur, les fonctionnalités et les objectifs varient. <a href="#contact" class="link-arrow">Demandez un devis gratuit, sans engagement <span aria-hidden="true">→</span></a></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY CODEBZH
+    ============================================================ -->
+    <section class="why" id="pourquoi" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-header section-header--light reveal">
+          <h2 class="section-title" id="why-title">Pourquoi choisir CodeBzh ?</h2>
+          <p class="section-subtitle">Ce qui change concrètement quand vous travaillez avec moi.</p>
+        </div>
+
+        <div class="why__grid">
+
+          <div class="why-item reveal" data-n="01">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M4 14h6l4-10 4 20 4-10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">Sur mesure, pas de template</h3>
+            <p class="why-item__desc">Votre site est conçu et codé selon votre secteur, vos clients et vos objectifs. Aucun thème pré-fait, aucun design recyclé.</p>
+          </div>
+
+          <div class="why-item reveal" data-n="02">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 8v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">SEO pensé dès le départ</h3>
+            <p class="why-item__desc">Le référencement ne s'ajoute pas après. Il est intégré dans la structure, le contenu et le code de votre site dès la première ligne.</p>
+          </div>
+
+          <div class="why-item reveal" data-n="03">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <polyline points="4,20 10,14 14,18 20,10 24,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="2" y="2" width="24" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">Code propre et performant</h3>
+            <p class="why-item__desc">Un site rapide, sécurisé et bien codé. Pas de code gonflé, pas de dépendances inutiles. Google et vos visiteurs l'apprécieront.</p>
+          </div>
+
+          <div class="why-item reveal" data-n="04">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M5 14a9 9 0 1118 0 9 9 0 01-18 0z" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 10v4l2.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">Réponse sous 24h</h3>
+            <p class="why-item__desc">Pas de ticket en attente, pas de standard automatique. Vous envoyez un message, je réponds le lendemain au plus tard.</p>
+          </div>
+
+          <div class="why-item reveal" data-n="05">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="9" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M6 23c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">Accompagnement humain</h3>
+            <p class="why-item__desc">Un interlocuteur unique, du premier échange à la livraison. Je vous explique les choix, je prends en compte vos retours, je reste disponible.</p>
+          </div>
+
+          <div class="why-item reveal" data-n="06">
+            <div class="why-item__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 3C8 3 4 9 4 14c0 6.6 10 20 10 20s10-13.4 10-20c0-5-4-11-10-11z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="14" cy="14" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="why-item__title">Ancré en Bretagne</h3>
+            <p class="why-item__desc">Basé à Rennes, j'interviens dans toute la Bretagne. Je connais les entreprises locales, leurs besoins et les marchés régionaux.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROCESS
+    ============================================================ -->
+    <section class="process" id="processus" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="process-title">Comment ça se passe ?</h2>
+          <p class="section-subtitle">Un processus clair, sans surprise, de la première prise de contact à la mise en ligne.</p>
+        </div>
+
+        <ol class="process__steps" role="list">
+          <li class="process-step reveal">
+            <div class="process-step__number" aria-hidden="true">01</div>
+            <div class="process-step__content">
+              <h3 class="process-step__title">On échange sur votre projet</h3>
+              <p class="process-step__desc">Un appel ou un message suffit. On parle de votre activité, de vos clients, de ce que vous voulez que votre site fasse pour vous. C'est gratuit, sans engagement, et ça prend 20 minutes.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__number" aria-hidden="true">02</div>
+            <div class="process-step__content">
+              <h3 class="process-step__title">Je vous propose un devis clair</h3>
+              <p class="process-step__desc">Pas de jargon technique, pas de tarif caché. Un devis détaillé qui explique ce qui est inclus, les délais et les conditions. Vous décidez en toute connaissance de cause.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__number" aria-hidden="true">03</div>
+            <div class="process-step__content">
+              <h3 class="process-step__title">Je conçois et je développe</h3>
+              <p class="process-step__desc">Design, intégration, code. Je vous tiens informé à chaque étape clé. Vous pouvez voir l'avancement sur un lien de prévisualisation avant la mise en ligne.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__number" aria-hidden="true">04</div>
+            <div class="process-step__content">
+              <h3 class="process-step__title">On valide ensemble</h3>
+              <p class="process-step__desc">Vous relisez, vous testez, vous faites vos retours. Je les intègre jusqu'à ce que le résultat vous convienne vraiment. La livraison ne se fait pas sans votre accord.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__number" aria-hidden="true">05</div>
+            <div class="process-step__content">
+              <h3 class="process-step__title">Livraison et accompagnement</h3>
+              <p class="process-step__desc">Votre site est en ligne. Je vous explique comment il fonctionne, comment le mettre à jour si nécessaire, et je reste disponible pour toute question après la livraison.</p>
+            </div>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PORTFOLIO
+    ============================================================ -->
+    <section class="portfolio" id="realisations" aria-labelledby="portfolio-title" hidden>
+      <div class="container">
+        <div class="section-header section-header--light reveal">
+          <h2 class="section-title" id="portfolio-title">Réalisations</h2>
+          <p class="section-subtitle">Un aperçu de ce que je suis capable de produire.</p>
+        </div>
+
+        <div class="portfolio__grid" id="portfolio-grid"></div>
+
+        <div class="portfolio__cta reveal">
+          <a href="#contact" class="btn btn--primary btn--lg">Parlons de votre projet</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+    ============================================================ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="faq-title">Questions fréquentes</h2>
+          <p class="section-subtitle">Tout ce qu'on me demande avant de démarrer un projet.</p>
+        </div>
+
+        <dl class="faq__list reveal">
+
+          <div class="faq-item" id="faq-1">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1" id="faq-btn-1">
+                Combien coûte un site internet ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-answer__inner">
+                <p>Le tarif dépend du type de site, des fonctionnalités souhaitées, du secteur d'activité et du volume de contenu. Un site vitrine simple n'a pas le même coût qu'un site avec back-office ou catalogue produits.</p>
+                <p>Je ne publie pas de grille tarifaire fixe car chaque projet est différent. Ce que je peux vous garantir : un devis clair, détaillé et sans mauvaise surprise. Prenez contact pour en discuter gratuitement.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-2">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" id="faq-btn-2">
+                Combien de temps faut-il pour créer un site ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-answer__inner">
+                <p>Un site vitrine prend en général entre 2 et 4 semaines, selon la complexité et la rapidité des échanges de votre côté. Les projets plus complexes peuvent prendre 6 à 10 semaines.</p>
+                <p>Le délai dépend aussi de la disponibilité du contenu (textes, photos). Plus vous êtes prêt en amont, plus le projet avance vite. Je vous guide pour préparer tout ça au mieux.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-3">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" id="faq-btn-3">
+                Est-ce que le SEO est vraiment inclus ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-answer__inner">
+                <p>Oui, le SEO de base est intégré dans chaque projet : structure HTML optimisée, balises title et H1 pensées pour vos recherches cibles, meta descriptions, contenu structuré, vitesse de chargement, et balisage Schema.org si pertinent.</p>
+                <p>Ce n'est pas du référencement payant ni une promesse de première position, mais un site qui part sur de bonnes bases et qui donne à Google tous les éléments pour bien vous indexer localement.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-4">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" id="faq-btn-4">
+                Je n'ai pas de texte ni de photos, vous pouvez m'aider ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-answer__inner">
+                <p>Oui, c'est une situation courante. Je peux vous aider à rédiger les textes de votre site (copywriting orienté conversion et SEO), et vous orienter vers des banques d'images professionnelles ou des photographes locaux si vous n'avez pas encore de photos.</p>
+                <p>La rédaction de contenu peut être intégrée dans le projet ou facturée séparément selon le volume. On en parle lors du premier échange.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-5">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5" id="faq-btn-5">
+                Vous hébergez les sites ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-answer__inner">
+                <p>Oui, je propose un service d'hébergement sur des serveurs performants basés en France, avec certificat SSL, sauvegardes régulières et maintenance incluse. C'est pratique : vous avez un seul interlocuteur pour votre site et son hébergement.</p>
+                <p>Si vous préférez gérer votre propre hébergement, je m'adapte. Je peux aussi livrer votre site et vous guider pour l'installer sur l'hébergeur de votre choix.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-6">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6" id="faq-btn-6">
+                Je suis particulier, vous travaillez aussi avec des particuliers ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="faq-answer__inner">
+                <p>Oui, tout à fait. Si vous avez un projet web — portfolio, site associatif, blog, activité en cours de création — je peux vous accompagner, même sans structure professionnelle. On discute de votre projet et on voit ensemble ce qui est réalisable.</p>
+              </div>
+            </dd>
+          </div>
+
+          <div class="faq-item" id="faq-7">
+            <dt class="faq-item__question">
+              <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-7" id="faq-btn-7">
+                Vous travaillez uniquement à Rennes et en Bretagne ?
+                <span class="faq-question__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </dt>
+            <dd class="faq-item__answer" id="faq-answer-7" role="region" aria-labelledby="faq-btn-7">
+              <div class="faq-answer__inner">
+                <p>Non, je travaille avec des clients partout en France. Étant basé à Rennes, j'ai une bonne connaissance du tissu économique local breton — ce qui est un avantage pour les entreprises de la région. Mais la distance n'est pas un obstacle : tout le suivi de projet peut se faire à distance, par email ou en visio.</p>
+              </div>
+            </dd>
+          </div>
+
+        </dl>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+    ============================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__inner">
+
+          <div class="contact__info reveal">
+            <h2 class="contact__title" id="contact-title">Parlons de votre projet</h2>
+            <p class="contact__desc">
+              Que vous ayez un projet précis ou juste une idée à explorer, je suis là pour vous aider à y voir plus clair. Première prise de contact gratuite, sans engagement.
+            </p>
+
+            <address>
+            <ul class="contact__details" role="list">
+              <li class="contact__detail">
+                <span class="contact__detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 4h14a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M2 5l8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <a href="mailto:contact@codebzh.fr" class="contact__detail-link">contact@codebzh.fr</a>
+              </li>
+              <li class="contact__detail">
+                <span class="contact__detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6.5 2h7a1 1 0 011 1v14a1 1 0 01-1 1h-7a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="15.5" r="1" fill="currentColor"/></svg>
+                </span>
+                <a href="tel:+33230964167" class="contact__detail-link">02 30 96 41 67</a>
+              </li>
+              <li class="contact__detail">
+                <span class="contact__detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C7.2 2 5 4.4 5 7.4 5 11.9 10 18 10 18s5-6.1 5-10.6C15 4.4 12.8 2 10 2z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="7.5" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                </span>
+                <span>Rennes, Bretagne &mdash; France entière</span>
+              </li>
+            </ul>
+            </address>
+
+            <div class="contact__badge">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9l4 4 8-8" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Devis gratuit &mdash; Sans engagement, réponse sous 24h
+            </div>
+          </div>
+
+          <div class="contact__form-wrap reveal">
+
+            <!-- Succès : affiché après envoi -->
+            <div id="form-success" class="form-success-card" hidden aria-live="polite">
+              <div class="fsc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <h3 class="fsc-title">Message envoyé !</h3>
+              <p class="fsc-body">Merci pour votre message. Un e-mail de confirmation vient de vous être envoyé. <strong>Je vous réponds sous 24h.</strong></p>
+              <button type="button" class="fsc-reset" id="form-reset-btn">Envoyer un autre message</button>
+            </div>
+
+            <form
+              class="contact-form"
+              id="contact-form"
+              method="POST"
+              action="/contact"
+              novalidate
+              aria-label="Formulaire de contact"
+            >
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nom" class="form-label">Nom / Prénom <span class="form-required" aria-label="champ requis">*</span></label>
+                  <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    class="form-input"
+                    placeholder="Jean Dupont"
+                    required
+                    autocomplete="name"
+                    aria-describedby="nom-error"
+                  />
+                  <span class="form-error" id="nom-error" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Adresse e-mail <span class="form-required" aria-label="champ requis">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-input"
+                    placeholder="jean@exemple.fr"
+                    required
+                    autocomplete="email"
+                    aria-describedby="email-error"
+                  />
+                  <span class="form-error" id="email-error" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="telephone" class="form-label">Téléphone <span class="form-optional">(facultatif)</span></label>
+                  <input
+                    type="tel"
+                    id="telephone"
+                    name="telephone"
+                    class="form-input"
+                    placeholder="06 XX XX XX XX"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    maxlength="14"
+                    aria-describedby="telephone-error"
+                  />
+                  <span class="form-error" id="telephone-error" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="type_projet" class="form-label">Type de projet</label>
+                  <select id="type_projet" name="type_projet" class="form-input form-select">
+                    <option value="">Sélectionner...</option>
+                    <option value="site-vitrine">Site vitrine</option>
+                    <option value="site-backoffice">Site + back-office</option>
+                    <option value="refonte">Refonte de site existant</option>
+                    <option value="maintenance">Maintenance / hébergement</option>
+                    <option value="autre">Autre / je ne sais pas encore</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Votre message <span class="form-required" aria-label="champ requis">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-input form-textarea"
+                  placeholder="Décrivez votre projet en quelques mots : votre activité, ce que vous cherchez, vos contraintes éventuelles..."
+                  required
+                  rows="5"
+                  aria-describedby="message-error"
+                ></textarea>
+                <span class="form-error" id="message-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Honeypot anti-spam -->
+              <div class="form-honeypot" aria-hidden="true" style="display:none;">
+                <label for="website">Ne pas remplir ce champ</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Notice RGPD -->
+              <p class="form-rgpd" style="font-size:0.8125rem;color:var(--c-muted);line-height:1.6;margin-bottom:1rem;">
+                En envoyant ce formulaire, vous acceptez que les informations saisies soient utilisées par CodeBzh pour traiter votre demande et vous recontacter. Un espace client sera automatiquement créé à votre nom pour faciliter le suivi de votre projet. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. <a href="/politique-de-confidentialite" style="color:var(--c-purple);text-decoration:underline;">En savoir plus</a>.
+              </p>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full form-submit" id="form-submit">
+                Envoyer ma demande
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+
+        <div class="footer__brand">
+          <a href="#accueil" class="logo footer__logo" aria-label="CodeBzh — retour à l'accueil">
+            <svg class="logo__icon" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" width="32" height="35" aria-hidden="true">
+              <defs>
+                <linearGradient id="lg-f" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#541388"/>
+                  <stop offset="50%" stop-color="#D90368"/>
+                  <stop offset="100%" stop-color="#FFD400"/>
+                </linearGradient>
+              </defs>
+              <path d="M3,0 L22,0 Q37,0 37,10 Q37,20 26,22 Q40,24 40,35 Q40,48 22,48 L3,48 Z" fill="url(#lg-f)"/>
+              <path d="M10,8 L10,36 L15,30 L18,38 L21.5,36 L18.5,28 L28,28 Z" fill="rgba(20,5,35,0.82)"/>
+            </svg>
+            <span class="logo__text">CodeBzh</span>
+          </a>
+          <p class="footer__tagline">Création de sites web sur mesure<br />pour professionnels et particuliers.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navigation secondaire">
+          <ul class="footer__nav-list" role="list">
+            <li><a href="#accueil" class="footer__nav-link">Accueil</a></li>
+            <li><a href="#services" class="footer__nav-link">Services</a></li>
+            <li><a href="#pourquoi" class="footer__nav-link">Pourquoi CodeBzh</a></li>
+            <li><a href="#realisations" class="footer__nav-link">Réalisations</a></li>
+            <li><a href="#faq" class="footer__nav-link">FAQ</a></li>
+            <li><a href="#contact" class="footer__nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__contact">
+          <ul class="footer__nav-list" role="list">
+            <li><a href="/mentions-legales" class="footer__nav-link">Mentions légales</a></li>
+            <li><a href="/politique-de-confidentialite" class="footer__nav-link">Confidentialité</a></li>
+            <li><a href="/politique-de-cookies" class="footer__nav-link">Cookies</a></li>
+            <li><a href="/cgu" class="footer__nav-link">CGU</a></li>
+            <li><a href="/cgv" class="footer__nav-link">CGV</a></li>
+          </ul>
+          <div class="footer__contact-sep" role="separator" aria-hidden="true"></div>
+          <a href="mailto:contact@codebzh.fr" class="footer__contact-link">contact@codebzh.fr</a>
+          <a href="tel:+33230964167" class="footer__contact-link">02 30 96 41 67</a>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 CodeBzh &mdash; Tony Averty. Tous droits réservés.</p>
+        <p class="footer__seo-tag">Création de sites web à Rennes &middot; Bretagne &middot; France</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Tracking anonyme des visites (RGPD : IP hashée côté serveur, aucune donnée personnelle)
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: location.pathname })
+    }).catch(() => {});
+  </script>
+</body>
+</html>

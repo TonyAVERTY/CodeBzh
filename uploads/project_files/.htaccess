@@ -1,0 +1,12 @@
+# Bloquer l'exécution de tout script dans ce dossier
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|pl|py|sh|cgi|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+
+# Désactiver les CGI
+Options -ExecCGI
+
+# Forcer le téléchargement (pas d'exécution inline)
+<FilesMatch ".+">
+    Header set Content-Disposition attachment
+</FilesMatch>

@@ -1,0 +1,102 @@
+# ============================================================
+# CodeBzh — Configuration Apache principale
+# ============================================================
+
+Options -Indexes
+RewriteEngine On
+
+# ── HTTPS — À DÉCOMMENTER EN PRODUCTION ─────────────────────
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── URLs propres (suppression de .php) ──────────────────────
+
+# 1. Rediriger /page.php → /page  (301 permanent, conserve la query string)
+RewriteCond %{THE_REQUEST} \s/([^?#\s]+)\.php
+RewriteRule ^ /%1 [R=301,L,QSA]
+
+# 2. Servir le fichier .php correspondant pour les URLs sans extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+
+# ── Pages d'erreur personnalisées ───────────────────────────
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+
+# ── Sécurité : fichiers sensibles ───────────────────────────
+
+# Bloquer les fichiers de configuration, scripts et données brutes
+<FilesMatch "\.(env|log|sql|sh|bash|lock|yaml|yml)$">
+    Require all denied
+</FilesMatch>
+
+# Bloquer les fichiers de documentation et config spécifiques
+<Files ".gitignore">
+    Require all denied
+</Files>
+<FilesMatch "\.md$">
+    Require all denied
+</FilesMatch>
+<Files "vhost.txt">
+    Require all denied
+</Files>
+<Files ".env">
+    Require all denied
+</Files>
+<Files ".env.example">
+    Require all denied
+</Files>
+
+# Bloquer l'accès direct aux includes (non destinés au navigateur)
+RewriteRule ^includes/ - [F,L]
+
+# Bloquer l'accès au répertoire setup (outils d'installation, à supprimer en prod !)
+RewriteRule ^setup/ - [F,L]
+
+# ── En-têtes de sécurité HTTP ───────────────────────────────
+<IfModule mod_headers.c>
+
+    # Empêche le chargement du site dans une iframe (protection clickjacking)
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Empêche le navigateur de deviner le type MIME (protection MIME sniffing)
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Politique de référent : envoie l'origine uniquement pour les requêtes cross-origin
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Désactive les fonctionnalités sensibles non utilisées
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+    # Protection XSS (ancienne mais encore utile pour les navigateurs légacy)
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Content-Security-Policy — ajustée pour le site (Google Fonts autorisé)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+
+    # Suppression de l'en-tête X-Powered-By (ne pas révéler la version PHP)
+    Header always unset X-Powered-By
+    Header always unset Server
+
+</IfModule>
+
+# ── Compression GZIP ────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml
+</IfModule>
+
+# ── Cache navigateur pour les assets statiques ──────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                  "access plus 1 month"
+    ExpiresByType application/javascript    "access plus 1 month"
+    ExpiresByType image/svg+xml             "access plus 3 months"
+    ExpiresByType image/jpeg                "access plus 3 months"
+    ExpiresByType image/png                 "access plus 3 months"
+    ExpiresByType image/webp                "access plus 3 months"
+    ExpiresByType application/json          "access plus 1 day"
+    ExpiresByType text/html                 "access plus 0 seconds"
+</IfModule>

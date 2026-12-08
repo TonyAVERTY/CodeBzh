@@ -1,0 +1,26 @@
+# ============================================================
+# CodeBzh — robots.txt
+# https://codebzh.fr
+# ============================================================
+
+User-agent: *
+
+# Pages publiques indexables
+Allow: /$
+Allow: /mentions-legales
+Allow: /politique-de-confidentialite
+Allow: /politique-de-cookies
+Allow: /cgu
+
+# Zones privées / techniques — non indexables
+Disallow: /admin/
+Disallow: /api/
+Disallow: /client/
+Disallow: /setup/
+Disallow: /includes/
+Disallow: /uploads/
+Disallow: /403.html
+Disallow: /500.html
+
+# Sitemap
+Sitemap: https://codebzh.fr/sitemap.xml

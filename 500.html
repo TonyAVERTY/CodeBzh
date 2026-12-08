@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Erreur serveur — CodeBzh</title>
+  <meta name="description" content="Un incident technique est survenu. Nous travaillons déjà à le résoudre. Merci de votre patience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .error-page {
+      min-height: 100vh;
+      background: var(--c-dark);
+      color: var(--c-white);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .error-page::before,
+    .error-page::after {
+      content: '';
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); pointer-events: none; z-index: 0;
+      will-change: transform;
+    }
+    .error-page::before {
+      width: min(600px, 80vw); height: min(600px, 80vw);
+      top: -15%; right: -10%;
+      background: radial-gradient(circle, rgba(225,29,72,0.3), transparent 65%);
+      animation: orbFloat 14s ease-in-out infinite;
+    }
+    .error-page::after {
+      width: min(420px, 60vw); height: min(420px, 60vw);
+      bottom: -18%; left: -10%;
+      background: radial-gradient(circle, rgba(124,58,237,0.22), transparent 65%);
+      animation: orbFloat 18s ease-in-out -4s infinite;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translate3d(0,0,0); }
+      50%     { transform: translate3d(30px,-20px,0); }
+    }
+    .error-nav { position: relative; z-index: 2; padding: 1.25rem 1.5rem; }
+    .error-nav .logo { color: var(--c-white); display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.1rem; }
+    .error-inner {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 6rem;
+      max-width: 780px; margin-inline: auto;
+    }
+    .error-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 6px 14px;
+      background: rgba(225,29,72,0.14);
+      border: 1px solid rgba(225,29,72,0.32);
+      border-radius: 99px;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #fca5c0; margin-bottom: 1.25rem;
+    }
+    .error-icon {
+      width: 72px; height: 72px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(225,29,72,0.2), rgba(124,58,237,0.15));
+      border: 1px solid rgba(225,29,72,0.3);
+      color: #fca5c0;
+      margin: 0 auto 1.25rem;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s forwards, iconPulse 3s ease-in-out 1s infinite;
+    }
+    @keyframes iconPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(225,29,72,0.3); }
+      50%     { box-shadow: 0 0 0 14px rgba(225,29,72,0); }
+    }
+    .error-code {
+      font-size: clamp(5rem, 18vw, 9rem);
+      font-weight: 900; line-height: 0.9;
+      letter-spacing: -0.06em;
+      background: linear-gradient(135deg, #e11d48 0%, #a78bfa 50%, #fcd34d 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+    }
+    .error-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      line-height: 1.15; margin-bottom: 1rem;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.35s forwards;
+    }
+    .error-desc {
+      font-size: 1.0625rem; color: rgba(255,255,255,0.62);
+      line-height: 1.7; max-width: 58ch;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+    }
+    .error-actions {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s forwards;
+    }
+    .error-note {
+      margin-top: 2.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+      opacity: 0;
+      animation: errRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+    }
+    .error-note strong { color: var(--c-gold); font-weight: 700; }
+    @keyframes errRise {
+      from { opacity: 0; transform: translate3d(0,20px,0); }
+      to   { opacity: 1; transform: translate3d(0,0,0); }
+    }
+    .error-footer {
+      position: relative; z-index: 1;
+      padding: 1.5rem; text-align: center;
+      font-size: 0.75rem; color: rgba(255,255,255,0.3);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <header class="error-nav">
+      <a href="/" class="logo" aria-label="Retour à l'accueil CodeBzh">
+        <svg viewBox="0 0 44 48" width="28" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-e" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+              <stop offset="0%" stop-color="#541388"/>
+              <stop offset="50%" stop-color="#D90368"/>
+              <stop offset="100%" stop-color="#FFD400"/>
+            </linearGradient>
+          </defs>
+          <path d="M3,0 L22,0 Q37,0 37,10 Q37,20 26,22 Q40,24 40,35 Q40,48 22,48 L3,48 Z" fill="url(#lg-e)"/>
+          <path d="M10,8 L10,36 L15,30 L18,38 L21.5,36 L18.5,28 L28,28 Z" fill="rgba(20,5,35,0.82)"/>
+        </svg>
+        <span>CodeBzh</span>
+      </a>
+    </header>
+
+    <main class="error-inner" role="main">
+      <span class="error-badge">Erreur serveur</span>
+      <div class="error-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="error-code" aria-hidden="true">500</div>
+      <h1 class="error-title">Oups, un souci technique</h1>
+      <p class="error-desc">
+        Notre serveur rencontre un incident inattendu. Pas de panique : nous sommes
+        automatiquement notifiés et nous travaillons déjà à le résoudre.
+        Vous pouvez réessayer dans quelques instants.
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn--primary btn--lg btn--arrow">
+          Retour à l'accueil
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="javascript:location.reload()" class="btn btn--ghost btn--lg">Réessayer</a>
+      </div>
+
+      <div class="error-note">
+        Le problème persiste ? Contactez-nous directement au
+        <strong><a href="tel:+33230964167" style="color:inherit">02 30 96 41 67</a></strong>
+        ou par email à
+        <strong><a href="mailto:contact@codebzh.fr" style="color:inherit">contact@codebzh.fr</a></strong>.
+      </div>
+    </main>
+
+    <footer class="error-footer">
+      &copy; CodeBzh — Création de sites web à Rennes &middot; Bretagne
+    </footer>
+  </div>
+</body>
+</html>

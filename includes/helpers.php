@@ -1,0 +1,330 @@
+<?php
+/**
+ * CodeBzh — Fonctions utilitaires
+ */
+
+declare(strict_types=1);
+
+/**
+ * Nettoie une chaîne pour l'affichage HTML.
+ */
+function sanitize(string $input): string
+{
+    return htmlspecialchars(trim($input), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+/**
+ * Génère un nom d'utilisateur à partir du prénom et du nom.
+ * Format: "prenom-nom" en minuscules, sans accents.
+ */
+function generateUsername(string $prenom, string $nom): string
+{
+    $str = strtolower(trim($prenom) . '-' . trim($nom));
+
+    // Supprimer les accents
+    $translitMap = [
+        'à'=>'a','â'=>'a','ä'=>'a','á'=>'a','ã'=>'a',
+        'è'=>'e','ê'=>'e','ë'=>'e','é'=>'e',
+        'î'=>'i','ï'=>'i','í'=>'i','ì'=>'i',
+        'ô'=>'o','ö'=>'o','ó'=>'o','ò'=>'o','õ'=>'o',
+        'û'=>'u','ü'=>'u','ú'=>'u','ù'=>'u',
+        'ç'=>'c','ñ'=>'n','ý'=>'y','ÿ'=>'y',
+    ];
+    $str = strtr($str, $translitMap);
+
+    // Remplacer tout ce qui n'est pas alphanumérique ou tiret
+    $str = preg_replace('/[^a-z0-9\-]/', '-', $str);
+    // Supprimer les tirets multiples
+    $str = preg_replace('/-+/', '-', $str);
+    // Supprimer les tirets en début/fin
+    $str = trim($str, '-');
+
+    return $str ?: 'user';
+}
+
+/**
+ * Génère un nom d'utilisateur unique en base (suffixe numérique si conflit).
+ */
+function generateUniqueUsername(string $prenom, string $nom): string
+{
+    $base = generateUsername($prenom, $nom);
+    $candidate = $base;
+    $i = 2;
+
+    while (true) {
+        $stmt = db()->prepare("SELECT id FROM users WHERE username = ?");
+        $stmt->execute([$candidate]);
+        if (!$stmt->fetch()) {
+            break;
+        }
+        $candidate = $base . '-' . $i++;
+    }
+
+    return $candidate;
+}
+
+/**
+ * Génère un mot de passe aléatoire alphanumérique + symboles.
+ */
+function generatePassword(int $length = 12): string
+{
+    $chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%';
+    $password = '';
+    $max = strlen($chars) - 1;
+
+    for ($i = 0; $i < $length; $i++) {
+        $password .= $chars[random_int(0, $max)];
+    }
+
+    return $password;
+}
+
+/**
+ * Formate une date SQL en format français.
+ */
+function formatDate(string $date, string $format = 'd/m/Y'): string
+{
+    if (empty($date) || $date === '0000-00-00' || $date === '0000-00-00 00:00:00') {
+        return '—';
+    }
+
+    try {
+        $dt = new DateTimeImmutable($date);
+        return $dt->format($format);
+    } catch (Throwable) {
+        return '—';
+    }
+}
+
+/**
+ * Formate un montant en euros (style français).
+ */
+function formatMontant(float $montant): string
+{
+    return number_format($montant, 2, ',', ' ') . ' €';
+}
+
+/**
+ * Retourne le libellé lisible d'un statut projet.
+ */
+function getStatusLabel(string $status): string
+{
+    return match($status) {
+        'devis'        => 'Devis en cours',
+        'devis_envoye' => 'Devis envoyé',
+        'valide'       => 'Devis accepté',
+        'en_cours'     => 'En développement',
+        'recette'      => 'En attente de retours',
+        'livre'        => 'Livré',
+        // Finances
+        'en_attente' => 'En attente',
+        'paye'       => 'Payé',
+        'annule'     => 'Annulé',
+        'rembourse'  => 'Remboursé',
+        default    => ucfirst($status),
+    };
+}
+
+/**
+ * Retourne la classe CSS correspondant à un statut.
+ */
+function getStatusColor(string $status): string
+{
+    return match($status) {
+        'devis'        => 'status-grey',
+        'devis_envoye' => 'status-blue',
+        'valide'       => 'status-teal',
+        'en_cours'     => 'status-purple',
+        'recette'      => 'status-orange',
+        'livre'        => 'status-green',
+        'en_attente' => 'status-orange',
+        'paye'       => 'status-green',
+        'annule'     => 'status-red',
+        'rembourse'  => 'status-grey',
+        default      => 'status-grey',
+    };
+}
+
+/**
+ * Vérifie si un type MIME et une extension sont autorisés pour l'upload.
+ */
+function isAllowedFileType(string $mime, string $ext): bool
+{
+    $ext = strtolower(ltrim($ext, '.'));
+
+    // Extensions dangereuses — liste noire absolue
+    $blockedExtensions = [
+        'php', 'phtml', 'php3', 'php4', 'php5', 'php7', 'phar',
+        'sql', 'sh', 'bash', 'py', 'rb', 'pl', 'cgi', 'asp', 'aspx', 'jsp',
+        'exe', 'bat', 'cmd', 'msi', 'jar', 'dll', 'so',
+        'htaccess', 'htpasswd', 'ini', 'config',
+    ];
+
+    if (in_array($ext, $blockedExtensions, true)) {
+        return false;
+    }
+
+    // Types MIME autorisés — liste blanche
+    $allowedMimes = [
+        'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml',
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.ms-powerpoint',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'text/plain', 'text/csv',
+        'application/zip',
+        'application/x-rar-compressed', 'application/vnd.rar',
+        'application/x-7z-compressed',
+        'audio/mpeg', 'audio/wav', 'audio/ogg',
+        'video/mp4', 'video/webm', 'video/ogg',
+        'application/json',
+        'application/octet-stream', // fallback générique pour zip, etc.
+    ];
+
+    return in_array($mime, $allowedMimes, true);
+}
+
+/**
+ * Formate une taille en octets de manière lisible.
+ */
+function formatFileSize(int $bytes): string
+{
+    if ($bytes < 1024) {
+        return $bytes . ' o';
+    } elseif ($bytes < 1048576) {
+        return round($bytes / 1024, 1) . ' Ko';
+    } elseif ($bytes < 1073741824) {
+        return round($bytes / 1048576, 1) . ' Mo';
+    }
+    return round($bytes / 1073741824, 2) . ' Go';
+}
+
+/**
+ * Retourne une date relative (ex: "il y a 5 min").
+ */
+function timeAgo(string $datetime): string
+{
+    try {
+        $dt   = new DateTimeImmutable($datetime);
+        $now  = new DateTimeImmutable();
+        $diff = $now->getTimestamp() - $dt->getTimestamp();
+    } catch (Throwable) {
+        return $datetime;
+    }
+
+    if ($diff < 60) {
+        return 'à l\'instant';
+    } elseif ($diff < 3600) {
+        $m = (int)floor($diff / 60);
+        return "il y a {$m} min";
+    } elseif ($diff < 86400) {
+        $h = (int)floor($diff / 3600);
+        return "il y a {$h}h";
+    } elseif ($diff < 604800) {
+        $d = (int)floor($diff / 86400);
+        return "il y a {$d}j";
+    } elseif ($diff < 2592000) {
+        $w = (int)floor($diff / 604800);
+        return "il y a {$w} sem.";
+    } else {
+        return (new DateTimeImmutable($datetime))->format('d/m/Y');
+    }
+}
+
+/**
+ * Envoie une réponse JSON et termine l'exécution.
+ */
+function jsonResponse(array $data, int $code = 200): never
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+/**
+ * Récupère ou crée la conversation d'un client.
+ * Chaque client possède au maximum une conversation principale.
+ */
+function getConversationForClient(int $clientId): ?array
+{
+    try {
+        $pdo = db();
+
+        // Chercher une conversation existante
+        $stmt = $pdo->prepare("
+            SELECT c.*, p.nom AS project_name
+            FROM conversations c
+            LEFT JOIN projects p ON c.project_id = p.id
+            WHERE c.client_id = ?
+            ORDER BY c.created_at ASC
+            LIMIT 1
+        ");
+        $stmt->execute([$clientId]);
+        $conv = $stmt->fetch();
+
+        if ($conv) {
+            return $conv;
+        }
+
+        // Créer une nouvelle conversation
+        $stmt = $pdo->prepare("
+            INSERT INTO conversations (client_id, subject) VALUES (?, 'Discussion générale')
+        ");
+        $stmt->execute([$clientId]);
+        $convId = (int)$pdo->lastInsertId();
+
+        return [
+            'id'           => $convId,
+            'client_id'    => $clientId,
+            'project_id'   => null,
+            'subject'      => 'Discussion générale',
+            'project_name' => null,
+        ];
+    } catch (Throwable $e) {
+        error_log('getConversationForClient error: ' . $e->getMessage());
+        return null;
+    }
+}
+
+/**
+ * Crée une notification en base de données.
+ */
+function createNotification(int $userId, string $type, string $title, string $content = '', string $link = ''): bool
+{
+    try {
+        $stmt = db()->prepare("
+            INSERT INTO notifications (user_id, type, title, content, link)
+            VALUES (?, ?, ?, ?, ?)
+        ");
+        return $stmt->execute([$userId, $type, $title, $content, $link]);
+    } catch (Throwable $e) {
+        error_log('createNotification error: ' . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * Retourne les initiales d'un utilisateur (pour l'avatar).
+ */
+function getInitials(string $prenom, string $nom): string
+{
+    $p = mb_strtoupper(mb_substr(trim($prenom), 0, 1));
+    $n = mb_strtoupper(mb_substr(trim($nom), 0, 1));
+    return $p . $n;
+}
+
+/**
+ * Génère un UUID v4.
+ */
+function generateUuid(): string
+{
+    $data = random_bytes(16);
+    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
+    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
+    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}

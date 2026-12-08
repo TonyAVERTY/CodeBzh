@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- Dégradé rose → violet identique au logo -->
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#f43f5e"/>
+      <stop offset="45%"  stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Lettre B en dégradé -->
+  <text
+    x="6"
+    y="56"
+    font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+    font-size="60"
+    font-weight="900"
+    fill="url(#grad)"
+  >B</text>
+
+  <!-- Curseur de souris blanc (arrow pointer) -->
+  <path
+    d="M36 28 L36 50 L41 44 L44.5 52 L47.5 50.8 L44 43 L50 43 Z"
+    fill="white"
+    stroke="#0d0b18"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+</svg>
