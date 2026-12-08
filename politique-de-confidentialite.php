@@ -54,7 +54,7 @@
       <ul>
         <li><strong>Tony Averty</strong> — CodeBzh</li>
         <li>E-mail : <a href="mailto:contact@codebzh.fr">contact@codebzh.fr</a></li>
-        <li>Téléphone : <a href="tel:+33230964167">02 30 96 41 67</a></li>
+        <li>Téléphone : <a href="tel:+33230960764">02 30 96 07 64</a></li>
         <li>Adresse : Rennes (35), France</li>
       </ul>
     </div>

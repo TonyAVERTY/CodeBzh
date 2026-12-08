@@ -49,7 +49,7 @@ $cfg = array_merge([
     'adresse'            => '',
     'siret'              => '',
     'email_facturation'  => 'contact@codebzh.fr',
-    'telephone'          => '02 30 96 41 67',
+    'telephone'          => '02 30 96 07 64',
     'regime_tva'         => 'franchise',
 ], $configRows);
 

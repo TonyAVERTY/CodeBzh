@@ -57,7 +57,7 @@
         <li><strong>Forme juridique :</strong> Micro-Entreprise</li>
         <li><strong>SIRET :</strong> 100 142 819 00018</li>
         <li><strong>Adresse :</strong> Rennes (35), France</li>
-        <li><strong>Téléphone :</strong> <a href="tel:+33230964167">02 30 96 41 67</a></li>
+        <li><strong>Téléphone :</strong> <a href="tel:+33230960764">02 30 96 07 64</a></li>
         <li><strong>E-mail :</strong> <a href="mailto:contact@codebzh.fr">contact@codebzh.fr</a></li>
         <li><strong>N° TVA intracommunautaire :</strong> FR 69 100 142 819</li>
       </ul>
