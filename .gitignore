@@ -1,0 +1,47 @@
+# Environnement & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Config serveur
+vhost.txt
+
+# Sous-module site (repo git embarqué)
+site/
+
+# Archives & dumps
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.gz
+*.sql
+
+# Uploads utilisateurs (non versionnés)
+uploads/attachments/*
+uploads/avatars/*
+uploads/project_files/*
+!uploads/attachments/.htaccess
+!uploads/avatars/.htaccess
+!uploads/avatars/.gitkeep
+!uploads/project_files/.htaccess
+!uploads/project_files/.gitkeep
+
+# Dépendances
+vendor/
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
