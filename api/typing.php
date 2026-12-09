@@ -14,6 +14,7 @@ require_once dirname(__DIR__) . '/includes/helpers.php';
 
 header('Content-Type: application/json; charset=utf-8');
 requireLogin();
+requireSameOrigin();
 
 $user   = currentUser();
 $userId = $user['id'];

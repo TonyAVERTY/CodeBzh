@@ -215,3 +215,47 @@ function csrfToken(): string
     }
     return $_SESSION['csrf_token'];
 }
+
+/**
+ * Protection CSRF des API : refuse toute requête qui modifie des données
+ * (POST, PUT, PATCH, DELETE) si elle ne vient pas du site lui-même.
+ *
+ * S'appuie sur les en-têtes que le navigateur pose lui-même et qu'une page
+ * tierce ne peut pas falsifier :
+ *  - Sec-Fetch-Site (navigateurs récents) : doit valoir « same-origin »
+ *  - sinon Origin : son hôte doit être celui de la requête
+ * Sans aucun des deux (client non-navigateur, ex. curl), la requête passe :
+ * ce n'est pas un vecteur CSRF, et la session reste exigée.
+ */
+function requireSameOrigin(): void
+{
+    $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+    if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
+        return;
+    }
+
+    $deny = static function (): never {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['success' => false, 'message' => 'Requête refusée (origine invalide).']);
+        exit;
+    };
+
+    $site = strtolower($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '');
+    if ($site !== '') {
+        if ($site !== 'same-origin') {
+            $deny();
+        }
+        return;
+    }
+
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin !== '') {
+        $parts      = parse_url($origin);
+        $originHost = strtolower(($parts['host'] ?? '') . (isset($parts['port']) ? ':' . $parts['port'] : ''));
+        $host       = strtolower($_SERVER['HTTP_HOST'] ?? '');
+        if ($originHost === '' || $originHost !== $host) {
+            $deny();
+        }
+    }
+}
