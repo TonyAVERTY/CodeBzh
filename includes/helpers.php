@@ -329,3 +329,95 @@ function generateUuid(): string
     $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
     return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Limitation de débit (anti brute-force / anti-spam)
+   Compteurs stockés en base, clés hachées (aucune IP ni e-mail en clair).
+   En cas d'erreur base, on laisse passer (fail-open) pour ne pas bloquer
+   le site : la limite est une protection supplémentaire, pas la seule.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * Retourne l'IP du client telle que vue par le serveur.
+ * REMOTE_ADDR uniquement : X-Forwarded-For est fourni par le client et falsifiable.
+ */
+function clientIp(): string
+{
+    return (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
+
+/**
+ * Crée la table rate_limits si besoin (une fois par requête).
+ */
+function rateLimitEnsureTable(PDO $pdo): void
+{
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS rate_limits (
+            id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            bucket     CHAR(64)        NOT NULL,
+            created_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_bucket_time (bucket, created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=ascii
+    ");
+    $done = true;
+}
+
+/**
+ * Vrai si la clé a atteint $max événements sur les $windowSec dernières secondes.
+ */
+function rateLimitExceeded(string $key, int $max, int $windowSec): bool
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $stmt = $pdo->prepare("
+            SELECT COUNT(*) FROM rate_limits
+            WHERE bucket = ? AND created_at > (NOW() - INTERVAL ? SECOND)
+        ");
+        $stmt->execute([hash('sha256', $key), $windowSec]);
+        return (int)$stmt->fetchColumn() >= $max;
+    } catch (Throwable $e) {
+        error_log('rateLimitExceeded: ' . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * Enregistre un événement pour la clé.
+ */
+function rateLimitHit(string $key): void
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $pdo->prepare("INSERT INTO rate_limits (bucket) VALUES (?)")
+            ->execute([hash('sha256', $key)]);
+
+        // Purge occasionnelle des entrées de plus de 24 h
+        if (random_int(1, 100) === 1) {
+            $pdo->exec("DELETE FROM rate_limits WHERE created_at < (NOW() - INTERVAL 1 DAY)");
+        }
+    } catch (Throwable $e) {
+        error_log('rateLimitHit: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Remet à zéro le compteur d'une clé (ex. après une connexion réussie).
+ */
+function rateLimitClear(string $key): void
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $pdo->prepare("DELETE FROM rate_limits WHERE bucket = ?")
+            ->execute([hash('sha256', $key)]);
+    } catch (Throwable $e) {
+        error_log('rateLimitClear: ' . $e->getMessage());
+    }
+}
