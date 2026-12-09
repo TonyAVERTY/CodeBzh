@@ -50,6 +50,10 @@ ErrorDocument 500 /500.html
     Require all denied
 </Files>
 
+# Bloquer tout fichier ou dossier caché (.git/, .env, .htaccess, .DS_Store…)
+# sauf .well-known/ (validation des certificats Let's Encrypt)
+RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
 # Bloquer l'accès direct aux includes (non destinés au navigateur)
 RewriteRule ^includes/ - [F,L]
 
