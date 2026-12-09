@@ -56,6 +56,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $error = 'Prénom et nom sont requis.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = 'Adresse e-mail invalide.';
+        } elseif (
+            // Changer l'e-mail permet de récupérer le compte via « mot de passe oublié » :
+            // on exige le mot de passe actuel pour qu'une session volée ne suffise pas.
+            mb_strtolower($email) !== mb_strtolower((string)$userData['email'])
+            && !verifyPassword($_POST['current_password_email'] ?? '', (string)$userData['password_hash'])
+        ) {
+            $error = 'Mot de passe actuel incorrect : il est requis pour changer d\'adresse e-mail.';
         } else {
             $chkStmt = $pdo->prepare("SELECT id FROM users WHERE email = ? AND id != ?");
             $chkStmt->execute([$email, $user['id']]);
@@ -335,6 +342,10 @@ $initials  = getInitials($userData['prenom'], $userData['nom']);
                 <div class="form-group">
                     <label class="form-label" for="email">E-mail</label>
                     <input class="form-input" type="email" id="email" name="email" required value="<?= sanitize($userData['email']) ?>" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="current_password_email">Mot de passe actuel <span style="font-weight:400;opacity:.7;">(uniquement pour changer d'e-mail)</span></label>
+                    <input class="form-input" type="password" id="current_password_email" name="current_password_email" autocomplete="current-password" />
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                     <div class="form-group">
