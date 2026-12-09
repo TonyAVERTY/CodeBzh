@@ -85,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $hash = hashPassword($new);
             $pdo->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([$hash, $user['id']]);
+            refreshPasswordFingerprint($hash);
             $success = 'Mot de passe mis à jour avec succès.';
         }
     }

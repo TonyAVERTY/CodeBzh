@@ -93,8 +93,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } elseif ($newPass !== $confirm) {
             $error = 'Les mots de passe ne correspondent pas.';
         } else {
+            $newHash = hashPassword($newPass);
             $pdo->prepare("UPDATE users SET password_hash=? WHERE id=?")
-                ->execute([hashPassword($newPass), $user['id']]);
+                ->execute([$newHash, $user['id']]);
+            refreshPasswordFingerprint($newHash);
             $success = 'Mot de passe mis à jour avec succès.';
         }
 

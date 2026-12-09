@@ -142,6 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $hash = hashPassword($newPassword);
                     $stmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
                     $stmt->execute([$hash, $targetId]);
+                    if ($targetId === $user['id']) { refreshPasswordFingerprint($hash); }
                     $success = "Mot de passe mis à jour pour {$target['prenom']} {$target['nom']}.";
                     if ($generate) { $shownPassword = $newPassword; }
                 }

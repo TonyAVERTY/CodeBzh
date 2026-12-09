@@ -44,6 +44,7 @@ if ($action === 'change_password') {
         $hash = hashPassword($newPassword);
         db()->prepare("UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?")
             ->execute([$hash, (int)$user['id']]);
+        refreshPasswordFingerprint($hash);
 
         $_SESSION['must_change_password'] = 0;
         $_SESSION['show_brief']           = 1;
