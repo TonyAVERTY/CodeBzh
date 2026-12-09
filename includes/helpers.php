@@ -147,44 +147,45 @@ function getStatusColor(string $status): string
 
 /**
  * Vérifie si un type MIME et une extension sont autorisés pour l'upload.
+ *
+ * Liste blanche d'extensions : toute extension absente est refusée
+ * (html, htm, xhtml, shtml, php*, etc.). Pour chaque extension, le MIME
+ * réel détecté par finfo doit correspondre à l'une des valeurs attendues.
  */
 function isAllowedFileType(string $mime, string $ext): bool
 {
     $ext = strtolower(ltrim($ext, '.'));
 
-    // Extensions dangereuses — liste noire absolue
-    $blockedExtensions = [
-        'php', 'phtml', 'php3', 'php4', 'php5', 'php7', 'phar',
-        'sql', 'sh', 'bash', 'py', 'rb', 'pl', 'cgi', 'asp', 'aspx', 'jsp',
-        'exe', 'bat', 'cmd', 'msi', 'jar', 'dll', 'so',
-        'htaccess', 'htpasswd', 'ini', 'config',
+    $office = ['application/vnd.ms-office', 'application/CDFV2', 'application/zip', 'application/octet-stream'];
+
+    $allowed = [
+        'jpg'  => ['image/jpeg'],
+        'jpeg' => ['image/jpeg'],
+        'png'  => ['image/png'],
+        'gif'  => ['image/gif'],
+        'webp' => ['image/webp'],
+        'svg'  => ['image/svg+xml'],
+        'pdf'  => ['application/pdf'],
+        'doc'  => array_merge(['application/msword'], $office),
+        'docx' => array_merge(['application/vnd.openxmlformats-officedocument.wordprocessingml.document'], $office),
+        'xls'  => array_merge(['application/vnd.ms-excel'], $office),
+        'xlsx' => array_merge(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], $office),
+        'ppt'  => array_merge(['application/vnd.ms-powerpoint'], $office),
+        'pptx' => array_merge(['application/vnd.openxmlformats-officedocument.presentationml.presentation'], $office),
+        'txt'  => ['text/plain'],
+        'csv'  => ['text/csv', 'text/plain', 'application/csv'],
+        'json' => ['application/json', 'text/plain'],
+        'zip'  => ['application/zip', 'application/x-zip-compressed', 'application/octet-stream'],
+        'rar'  => ['application/x-rar-compressed', 'application/vnd.rar', 'application/x-rar', 'application/octet-stream'],
+        '7z'   => ['application/x-7z-compressed', 'application/octet-stream'],
+        'mp3'  => ['audio/mpeg'],
+        'wav'  => ['audio/wav', 'audio/x-wav', 'audio/vnd.wave'],
+        'ogg'  => ['audio/ogg', 'video/ogg', 'application/ogg'],
+        'mp4'  => ['video/mp4'],
+        'webm' => ['video/webm', 'audio/webm'],
     ];
 
-    if (in_array($ext, $blockedExtensions, true)) {
-        return false;
-    }
-
-    // Types MIME autorisés — liste blanche
-    $allowedMimes = [
-        'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml',
-        'application/pdf',
-        'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'application/vnd.ms-excel',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'application/vnd.ms-powerpoint',
-        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        'text/plain', 'text/csv',
-        'application/zip',
-        'application/x-rar-compressed', 'application/vnd.rar',
-        'application/x-7z-compressed',
-        'audio/mpeg', 'audio/wav', 'audio/ogg',
-        'video/mp4', 'video/webm', 'video/ogg',
-        'application/json',
-        'application/octet-stream', // fallback générique pour zip, etc.
-    ];
-
-    return in_array($mime, $allowedMimes, true);
+    return isset($allowed[$ext]) && in_array($mime, $allowed[$ext], true);
 }
 
 /**

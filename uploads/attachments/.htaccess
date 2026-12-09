@@ -20,7 +20,13 @@
 Options -ExecCGI
 AddHandler cgi-script .php .pl .py .rb .sh .cgi
 
-# Forcer le type MIME pour les téléchargements suspects
-<FilesMatch "\.(svg)$">
-    Header set Content-Type "text/plain"
-</FilesMatch>
+# Forcer le téléchargement de tout ce qui n'est pas une image matricielle
+# (les images restent affichables dans les <img> de la messagerie)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(svg)$">
+        Header set Content-Type "text/plain"
+    </FilesMatch>
+    <FilesMatch "(?<!\.jpg)(?<!\.jpeg)(?<!\.png)(?<!\.gif)(?<!\.webp)$">
+        Header set Content-Disposition "attachment"
+    </FilesMatch>
+</IfModule>

@@ -7,14 +7,22 @@ Options -Indexes -ExecCGI
     php_flag engine off
 </IfModule>
 
+# Fichiers déposés par les utilisateurs : jamais interprétés comme une page.
+# La CSP sandbox isole tout document rendu (pas de script, origine opaque),
+# nosniff empêche le navigateur de deviner un type exécutable.
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; sandbox"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
 <IfModule mod_authz_core.c>
-    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp)$">
+    <FilesMatch "\.(php|php3|php4|php5|php7|php8|pht|phps|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp|shtml|html?|xhtml)$">
         Require all denied
     </FilesMatch>
 </IfModule>
 
 <IfModule !mod_authz_core.c>
-    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp)$">
+    <FilesMatch "\.(php|php3|php4|php5|php7|php8|pht|phps|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp|shtml|html?|xhtml)$">
         Order allow,deny
         Deny from all
     </FilesMatch>
