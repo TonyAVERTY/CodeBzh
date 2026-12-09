@@ -104,6 +104,17 @@ if (!$realStoredPath || !str_starts_with($realStoredPath, $realUploadDir)) {
 try {
     $messageId = (int)($_POST['message_id'] ?? 0);
 
+    // Un message existant doit appartenir à cette conversation ET à l'expéditeur,
+    // sinon on pourrait glisser un fichier dans la conversation de quelqu'un d'autre.
+    if ($messageId > 0) {
+        $msgChk = $pdo->prepare("SELECT id FROM messages WHERE id = ? AND conversation_id = ? AND sender_id = ?");
+        $msgChk->execute([$messageId, $convId, $user['id']]);
+        if (!$msgChk->fetch()) {
+            @unlink($storedPath);
+            jsonResponse(['success' => false, 'message' => 'Message invalide.'], 403);
+        }
+    }
+
     // Si pas de message_id fourni, créer un message "fichier" dans la conversation
     if ($messageId <= 0) {
         $stmt = $pdo->prepare("
