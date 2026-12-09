@@ -245,9 +245,9 @@ function appendAdminMessage(msg) {
     if (msg.attachments && msg.attachments.length > 0) {
         msg.attachments.forEach(att => {
             if (att.mime_type && att.mime_type.startsWith('image/') && att.mime_type !== 'image/svg+xml') {
-                attachmentsHtml += `<div class="msg-image" onclick="openLightbox('/uploads/attachments/${escHtml(att.stored_name)}')"><img src="/uploads/attachments/${escHtml(att.stored_name)}" alt="${escHtml(att.original_name)}" loading="lazy" /></div>`;
+                attachmentsHtml += `<div class="msg-image" onclick="openLightbox('/api/attachment?f=${escHtml(att.stored_name)}')"><img src="/api/attachment?f=${escHtml(att.stored_name)}" alt="${escHtml(att.original_name)}" loading="lazy" /></div>`;
             } else {
-                attachmentsHtml += `<a href="/uploads/attachments/${escHtml(att.stored_name)}" download="${escHtml(att.original_name)}" class="msg-attachment" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>${escHtml(att.original_name)}</span></a>`;
+                attachmentsHtml += `<a href="/api/attachment?f=${escHtml(att.stored_name)}" download="${escHtml(att.original_name)}" class="msg-attachment" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>${escHtml(att.original_name)}</span></a>`;
             }
         });
     }

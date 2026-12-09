@@ -1,32 +1,16 @@
 # CodeBzh — Sécurité dossier uploads/attachments
-# Interdire l'exécution de tout script côté serveur
+# Aucun accès direct : les pièces jointes sont servies par /api/attachment,
+# qui vérifie que l'utilisateur connecté a accès à la conversation.
+
+Options -Indexes -ExecCGI
 
 # Apache 2.4+
 <IfModule mod_authz_core.c>
-    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp|cfm|htaccess|htpasswd)$">
-        Require all denied
-    </FilesMatch>
+    Require all denied
 </IfModule>
 
 # Apache 2.2
 <IfModule !mod_authz_core.c>
-    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|phar|pl|py|rb|sh|bash|cgi|asp|aspx|jsp|cfm|htaccess|htpasswd)$">
-        Order allow,deny
-        Deny from all
-    </FilesMatch>
-</IfModule>
-
-# Désactiver l'exécution CGI
-Options -ExecCGI
-AddHandler cgi-script .php .pl .py .rb .sh .cgi
-
-# Forcer le téléchargement de tout ce qui n'est pas une image matricielle
-# (les images restent affichables dans les <img> de la messagerie)
-<IfModule mod_headers.c>
-    <FilesMatch "\.(svg)$">
-        Header set Content-Type "text/plain"
-    </FilesMatch>
-    <FilesMatch "(?<!\.jpg)(?<!\.jpeg)(?<!\.png)(?<!\.gif)(?<!\.webp)$">
-        Header set Content-Disposition "attachment"
-    </FilesMatch>
+    Order allow,deny
+    Deny from all
 </IfModule>
