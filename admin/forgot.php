@@ -56,9 +56,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     VALUES (?, ?, ?)
                 ")->execute([$adminUser['id'], $token, $expiresAt]);
 
-                $resetLink = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http')
-                    . '://' . ($_SERVER['HTTP_HOST'] ?? 'codebzh.fr')
-                    . '/admin/reset?token=' . urlencode($token);
+                // URL construite depuis APP_URL, jamais depuis l'en-tête Host
+                // (contrôlé par le client → empoisonnement du lien de reset)
+                $appUrl    = rtrim($_ENV['APP_URL'] ?? 'https://codebzh.fr', '/');
+                $resetLink = $appUrl . '/admin/reset?token=' . urlencode($token);
 
                 // Envoyer le lien par e-mail — jamais affiché à l'écran
                 $sent = emailResetPasswordAdmin($email, $adminUser['prenom'], $resetLink);
