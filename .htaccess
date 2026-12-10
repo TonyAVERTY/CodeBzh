@@ -86,8 +86,12 @@ RewriteRule ^setup/ - [F,L]
     # Protection XSS (ancienne mais encore utile pour les navigateurs légacy)
     Header always set X-XSS-Protection "1; mode=block"
 
-    # Content-Security-Policy — ajustée pour le site (Google Fonts autorisé)
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+    # Content-Security-Policy
+    # - script-src 'self' sans 'unsafe-inline' : aucun script inline ni attribut onclick ne s'exécute,
+    #   une injection HTML ne peut donc plus lancer de JavaScript (actions via /assets/js/actions.js,
+    #   données serveur via <script type="application/json">)
+    # - style-src garde 'unsafe-inline' (attributs style= dans les pages), risque bien plus faible
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
 
     # Suppression de l'en-tête X-Powered-By (ne pas révéler la version PHP)
     Header always unset X-Powered-By
