@@ -247,7 +247,7 @@ $teamPresence = getPresenceStatus($adminLastSeen ?: null);
                                     $isImage = str_starts_with($att['mime_type'], 'image/') && $att['mime_type'] !== 'image/svg+xml';
                                 ?>
                                     <?php if ($isImage): ?>
-                                        <div class="msg-image" onclick="openLightbox('/api/attachment?f=<?= sanitize($att['stored_name']) ?>')">
+                                        <div class="msg-image" data-click="openLightbox" data-args="<?= sanitize(json_encode(['/api/attachment?f=' . $att['stored_name']])) ?>">
                                             <img src="/api/attachment?f=<?= sanitize($att['stored_name']) ?>" alt="<?= sanitize($att['original_name']) ?>" loading="lazy" />
                                         </div>
                                     <?php else: ?>
@@ -304,18 +304,9 @@ $teamPresence = getPresenceStatus($adminLastSeen ?: null);
     </div>
 </main>
 
-<script>
-    // Passer le temps du dernier message au JS pour le polling
-    <?php if ($lastMsgTime): ?>
-    window._initialLastMsgTime = <?= json_encode($lastMsgTime) ?>;
-    <?php endif; ?>
-</script>
+<?= pageDataScript(['lastMsgTime' => $lastMsgTime ?: null]) ?>
+<script src="/assets/js/actions.js"></script>
 <script src="/client/assets/portal.js"></script>
-<script>
-    // Initialiser lastMessageTime avant le startPolling automatique
-    if (window._initialLastMsgTime) {
-        lastMessageTime = window._initialLastMsgTime;
-    }
-</script>
+<script src="/client/assets/pages/messages.js"></script>
 </body>
 </html>
