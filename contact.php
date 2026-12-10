@@ -55,6 +55,11 @@ if (!empty($errors)) {
     jsonResponse(['success' => false, 'message' => implode(' ', $errors)], 422);
 }
 
+// reCAPTCHA v3 : actif dès que RECAPTCHA_SECRET est renseigné dans le .env
+if (RECAPTCHA_SECRET !== '' && !verifyRecaptcha(trim($_POST['recaptcha_token'] ?? ''), 'contact')) {
+    jsonResponse(['success' => false, 'message' => 'La vérification anti-spam a échoué. Rechargez la page et réessayez, ou écrivez-nous directement.'], 403);
+}
+
 // Anti-spam : chaque envoi crée un compte et déclenche des e-mails.
 // 5 envois par IP et par heure, 3 par adresse e-mail et par jour.
 if (

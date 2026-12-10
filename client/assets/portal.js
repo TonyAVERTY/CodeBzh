@@ -59,7 +59,7 @@ function appendMessage(msg) {
         msg.attachments.forEach(att => {
             if (att.mime_type.startsWith('image/') && att.mime_type !== 'image/svg+xml') {
                 attachmentsHtml += `
-                    <div class="msg-image" onclick="openLightbox('/api/attachment?f=${escHtml(att.stored_name)}')">
+                    <div class="msg-image" data-click="openLightbox" data-args="${escHtml(JSON.stringify(['/api/attachment?f=' + att.stored_name]))}">
                         <img src="/api/attachment?f=${escHtml(att.stored_name)}" alt="${escHtml(att.original_name)}" loading="lazy" />
                     </div>`;
             } else {
@@ -316,7 +316,7 @@ function renderUploadPreview() {
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
             </svg>
             <span>${escHtml(file.name.substring(0, 30))}${file.name.length > 30 ? '…' : ''}</span>
-            <button class="remove-file" onclick="removeFile(${idx})" type="button" aria-label="Supprimer">&times;</button>`;
+            <button class="remove-file" data-click="removeFile" data-args="[${idx}]" type="button" aria-label="Supprimer">&times;</button>`;
         preview.appendChild(item);
     });
 }
@@ -447,7 +447,10 @@ function showAlert(message, type = 'info') {
 function openLightbox(src) {
     const lb = document.createElement('div');
     lb.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;';
-    lb.innerHTML = `<img src="${src}" style="max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.5);" />`;
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = 'max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.5);';
+    lb.appendChild(img);
     lb.addEventListener('click', () => lb.remove());
     document.body.appendChild(lb);
 }
@@ -513,3 +516,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+
+// Actions déclenchées par data-click (voir /assets/js/actions.js)
+if (window.Actions) Actions.register({ openLightbox, removeFile });

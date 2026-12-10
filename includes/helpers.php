@@ -421,3 +421,71 @@ function rateLimitClear(string $key): void
         error_log('rateLimitClear: ' . $e->getMessage());
     }
 }
+
+/**
+ * Données serveur pour le JavaScript de la page, sans script inline exécutable
+ * (compatible CSP sans 'unsafe-inline'). Lecture côté JS : Actions.pageData().
+ * Les options JSON_HEX_* empêchent toute sortie du bloc via « </script> ».
+ */
+function pageDataScript(array $data, string $id = 'page-data'): string
+{
+    $json = json_encode(
+        $data,
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+    );
+    return '<script type="application/json" id="' . htmlspecialchars($id, ENT_QUOTES) . '">'
+        . ($json === false ? '{}' : $json) . '</script>';
+}
+
+/**
+ * Vérifie un jeton reCAPTCHA v3 auprès de Google.
+ * Renvoie true si le jeton est valide, correspond à l'action attendue
+ * et atteint le score minimum. Échoue fermé si Google ne répond pas.
+ */
+function verifyRecaptcha(string $token, string $expectedAction): bool
+{
+    if ($token === '' || strlen($token) > 4000) {
+        return false;
+    }
+
+    $body = http_build_query([
+        'secret'   => RECAPTCHA_SECRET,
+        'response' => $token,
+        'remoteip' => clientIp(),
+    ]);
+    $url = 'https://www.google.com/recaptcha/api/siteverify';
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $body,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT        => 8,
+        ]);
+        $raw = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $raw = @file_get_contents($url, false, stream_context_create(['http' => [
+            'method'  => 'POST',
+            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => $body,
+            'timeout' => 8,
+        ]]));
+    }
+
+    if (!is_string($raw)) {
+        error_log('reCAPTCHA : vérification impossible, Google injoignable');
+        return false;
+    }
+
+    $res = json_decode($raw, true);
+    if (!is_array($res) || empty($res['success'])) {
+        return false;
+    }
+    if (($res['action'] ?? '') !== $expectedAction) {
+        return false;
+    }
+    return (float)($res['score'] ?? 0) >= RECAPTCHA_MIN_SCORE;
+}

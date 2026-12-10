@@ -498,3 +498,10 @@ select.form-control { appearance: auto; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .notif-time { font-size: 10px; color: var(--c-muted); }
+
+/* ── Survols auparavant gérés par onmouseover / onmouseout (CSP sans unsafe-inline) ── */
+.hover-bg-purple-dark:hover { background: #6d28d9 !important; }
+.hover-bg-danger-soft:hover { background: rgba(220,38,38,.06) !important; }
+.hover-bg-light:hover { background: var(--c-light) !important; }
+.hover-reveal { opacity: 0; }
+.hover-reveal:hover { opacity: 1 !important; }

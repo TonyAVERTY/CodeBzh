@@ -401,7 +401,7 @@ $lastMessages = $lastMsgsStmt->fetchAll();
                         <?php foreach ($lastClients as $c):
                             $ci = getInitials($c['prenom'], $c['nom']);
                         ?>
-                            <a href="/admin/client-detail?id=<?= $c['id'] ?>" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:6px;border-radius:8px;transition:background .15s;" onmouseover="this.style.background='var(--c-light)'" onmouseout="this.style.background=''"">
+                            <a href="/admin/client-detail?id=<?= $c['id'] ?>" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:6px;border-radius:8px;transition:background .15s;" class="hover-bg-light">
                                 <div style="width:32px;height:32px;border-radius:50%;background:var(--c-purple);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><?= sanitize($ci) ?></div>
                                 <div style="min-width:0;">
                                     <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= sanitize($c['prenom'] . ' ' . $c['nom']) ?></div>
@@ -424,7 +424,7 @@ $lastMessages = $lastMsgsStmt->fetchAll();
                 <?php if (!empty($lastMessages)): ?>
                     <div style="display:flex;flex-direction:column;gap:10px;">
                         <?php foreach ($lastMessages as $msg): ?>
-                            <a href="/admin/messages" style="display:flex;gap:10px;text-decoration:none;color:inherit;padding:6px;border-radius:8px;transition:background .15s;" onmouseover="this.style.background='var(--c-light)'" onmouseout="this.style.background=''">
+                            <a href="/admin/messages" style="display:flex;gap:10px;text-decoration:none;color:inherit;padding:6px;border-radius:8px;transition:background .15s;" class="hover-bg-light">
                                 <div style="min-width:0;flex:1;">
                                     <div style="font-weight:600;font-size:13px;"><?= sanitize($msg['client_prenom'] . ' ' . $msg['client_nom']) ?></div>
                                     <div style="font-size:12px;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= sanitize(mb_substr($msg['content'] !== '[fichier joint]' ? $msg['content'] : '📎 Fichier', 0, 50)) ?></div>
@@ -452,6 +452,7 @@ $lastMessages = $lastMsgsStmt->fetchAll();
     </div>
 </main>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
 </body>
 </html>

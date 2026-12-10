@@ -304,7 +304,7 @@ $initials  = getInitials($userData['prenom'], $userData['nom']);
                         <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>" />
                         <input type="hidden" name="action" value="upload_avatar" />
                         <input type="file" name="avatar" id="input-avatar" accept="image/jpeg,image/png,image/webp,image/gif"
-                               style="display:none" onchange="this.form.submit()" />
+                               style="display:none" data-autosubmit />
                         <label for="input-avatar" class="btn-upload-label">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                             <?= !empty($userData['avatar']) ? 'Changer la photo' : 'Ajouter une photo' ?>
@@ -399,6 +399,7 @@ $initials  = getInitials($userData['prenom'], $userData['nom']);
     </div>
 </main>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/client/assets/portal.js"></script>
 </body>
 </html>
