@@ -225,6 +225,33 @@ function initContactForm() {
 
   // Fetch and inject CSRF token from server
   let _csrfToken = '';
+  let _recaptchaKey = '';
+
+  // reCAPTCHA v3 : chargé seulement si le serveur fournit une clé
+  function loadRecaptcha(key) {
+    _recaptchaKey = key;
+    const s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(key);
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  function recaptchaToken() {
+    if (!_recaptchaKey) return Promise.resolve('');
+    // Script bloqué (bloqueur de pub, réseau) : jeton vide, le serveur renverra un message clair
+    return new Promise(resolve => {
+      if (!window.grecaptcha) return resolve('');
+      const timer = setTimeout(() => resolve(''), 10000);
+      const done  = token => { clearTimeout(timer); resolve(token || ''); };
+      grecaptcha.ready(() => {
+        try {
+          grecaptcha.execute(_recaptchaKey, { action: 'contact' }).then(done, () => done(''));
+        } catch {
+          done('');
+        }
+      });
+    });
+  }
   (async () => {
     try {
       const res  = await fetch('/api/csrf');
@@ -241,6 +268,7 @@ function initContactForm() {
         }
         field.value = _csrfToken;
       }
+      if (data.recaptchaSiteKey) loadRecaptcha(data.recaptchaSiteKey);
     } catch { /* silently skip — server will reject without token */ }
   })();
 
@@ -363,6 +391,7 @@ function initContactForm() {
 
     try {
       const data = new FormData(form);
+      data.set('recaptcha_token', await recaptchaToken());
       const res  = await fetch('/contact', { method: 'POST', body: data });
       const json = await res.json();
 

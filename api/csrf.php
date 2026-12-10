@@ -29,4 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 $token = csrfToken(); // initialise la session et génère le token
 
-echo json_encode(['success' => true, 'token' => $token]);
+echo json_encode([
+    'success'          => true,
+    'token'            => $token,
+    'recaptchaSiteKey' => RECAPTCHA_SECRET !== '' ? RECAPTCHA_SITE_KEY : '',
+]);

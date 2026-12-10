@@ -54,5 +54,10 @@ foreach ($lines as $line) {
 define('APP_ROOT', dirname(__DIR__));
 define('APP_URL',  $_ENV['APP_URL'] ?? 'https://codebzh.fr');
 
+// reCAPTCHA v3 (formulaire de contact). Vide = vérification désactivée.
+define('RECAPTCHA_SITE_KEY',  $_ENV['RECAPTCHA_SITE_KEY'] ?? '');
+define('RECAPTCHA_SECRET',    $_ENV['RECAPTCHA_SECRET'] ?? '');
+define('RECAPTCHA_MIN_SCORE', (float)($_ENV['RECAPTCHA_MIN_SCORE'] ?? 0.5));
+
 // Forcer UTC partout pour cohérence avec MySQL
 date_default_timezone_set('UTC');
