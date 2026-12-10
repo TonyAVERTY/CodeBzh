@@ -30,7 +30,7 @@ uploads/project_files/*
 !uploads/project_files/.gitkeep
 
 # Dépendances
-vendor/
+/vendor/
 node_modules/
 
 # Logs
