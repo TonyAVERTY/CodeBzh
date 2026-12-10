@@ -509,3 +509,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortfolio();
   initServiceCards();
 });
+
+/* Tracking anonyme des visites (RGPD : IP hachée côté serveur, aucune donnée personnelle) */
+fetch('/api/track', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ page: location.pathname })
+}).catch(() => {});

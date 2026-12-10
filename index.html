@@ -940,13 +940,5 @@
   </footer>
 
   <script src="main.js"></script>
-  <script>
-    // Tracking anonyme des visites (RGPD : IP hashée côté serveur, aucune donnée personnelle)
-    fetch('/api/track', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: location.pathname })
-    }).catch(() => {});
-  </script>
 </body>
 </html>
