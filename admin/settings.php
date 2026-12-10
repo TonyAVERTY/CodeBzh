@@ -318,17 +318,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Tabs nav -->
         <div class="settings-tabs" role="tablist">
           <button class="settings-tab-btn <?= $activeTab==='account'?'active':'' ?>"
-                  onclick="switchTab('account')" role="tab" aria-selected="<?= $activeTab==='account'?'true':'false' ?>">
+                  data-tab="account" data-click="switchTab" data-args='["account"]' role="tab" aria-selected="<?= $activeTab==='account'?'true':'false' ?>">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0116 0v1"/></svg>
             Mon compte
           </button>
           <button class="settings-tab-btn <?= $activeTab==='team'?'active':'' ?>"
-                  onclick="switchTab('team')" role="tab" aria-selected="<?= $activeTab==='team'?'true':'false' ?>">
+                  data-tab="team" data-click="switchTab" data-args='["team"]' role="tab" aria-selected="<?= $activeTab==='team'?'true':'false' ?>">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.85"/></svg>
             Gestion équipe
           </button>
           <button class="settings-tab-btn <?= $activeTab==='app'?'active':'' ?>"
-                  onclick="switchTab('app')" role="tab" aria-selected="<?= $activeTab==='app'?'true':'false' ?>">
+                  data-tab="app" data-click="switchTab" data-args='["app"]' role="tab" aria-selected="<?= $activeTab==='app'?'true':'false' ?>">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
             Paramètres app
           </button>
@@ -359,8 +359,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <form method="POST" enctype="multipart/form-data">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                       <input type="hidden" name="tab" value="upload_avatar">
-                      <input type="file" name="avatar" id="admin-avatar-input" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" onchange="this.form.submit()" />
-                      <label for="admin-avatar-input" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:var(--c-purple);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;" onmouseover="this.style.background='#6d28d9'" onmouseout="this.style.background='var(--c-purple)'">
+                      <input type="file" name="avatar" id="admin-avatar-input" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" data-autosubmit />
+                      <label for="admin-avatar-input" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:var(--c-purple);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;" class="hover-bg-purple-dark">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                         <?= !empty($adminData['avatar']) ? 'Changer la photo' : 'Ajouter une photo' ?>
                       </label>
@@ -369,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                       <form method="POST">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                         <input type="hidden" name="tab" value="remove_avatar">
-                        <button type="submit" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;background:transparent;border:1.5px solid rgba(220,38,38,.3);color:#dc2626;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;" onmouseover="this.style.background='rgba(220,38,38,.06)'" onmouseout="this.style.background='transparent'">
+                        <button type="submit" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;background:transparent;border:1.5px solid rgba(220,38,38,.3);color:#dc2626;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;" class="hover-bg-danger-soft">
                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="13" height="13"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                           Supprimer
                         </button>
@@ -506,7 +506,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                                   <input type="hidden" name="tab" value="team_role">
                                   <input type="hidden" name="member_id" value="<?= $m['id'] ?>">
-                                  <select name="new_role" onchange="this.form.submit()"
+                                  <select name="new_role" data-autosubmit
                                           class="form-control" style="height:32px;padding:0 .5rem;font-size:.8rem;min-width:120px;">
                                     <option value="developer" <?= $m['role']==='developer'?'selected':'' ?>>Développeur</option>
                                     <option value="marketing" <?= $m['role']==='marketing'?'selected':'' ?>>Marketing</option>
@@ -518,7 +518,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                   <input type="hidden" name="tab" value="<?= $m['is_active'] ? 'team_disable' : 'team_enable' ?>">
                                   <input type="hidden" name="member_id" value="<?= $m['id'] ?>">
                                   <button type="submit" class="btn <?= $m['is_active'] ? 'btn-secondary' : 'btn-primary' ?> btn-sm"
-                                          onclick="return confirm('<?= $m['is_active'] ? 'Désactiver ce membre ?' : 'Réactiver ce membre ?' ?>')">
+                                          data-confirm="<?= $m['is_active'] ? 'Désactiver ce membre ?' : 'Réactiver ce membre ?' ?>">
                                     <?= $m['is_active'] ? 'Désactiver' : 'Réactiver' ?>
                                   </button>
                                 </form>
@@ -631,22 +631,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </div><!-- /content-inner -->
 </main>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
-<script>
-function switchTab(name) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.settings-tab-btn').forEach(b => {
-    b.classList.remove('active');
-    b.setAttribute('aria-selected','false');
-  });
-  document.getElementById('panel-' + name).classList.add('active');
-  const btn = document.querySelector(`[onclick="switchTab('${name}')"]`);
-  if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected','true'); }
-  history.replaceState(null,'','?tab=' + name);
-}
-initMobileSidebar();
-initNotificationPanel();
-updateConvListBadges();
-</script>
+<script src="/admin/assets/pages/settings.js"></script>
 </body>
 </html>

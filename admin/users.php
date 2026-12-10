@@ -439,7 +439,7 @@ function roleColor(string $r): string {
                     </form>
 
                     <!-- Statut -->
-                    <form method="POST" style="margin-bottom:1.25rem;" onsubmit="return confirm('<?= (int)$editRow['is_active']===1?'Désactiver':'Réactiver' ?> ce compte ?');">
+                    <form method="POST" style="margin-bottom:1.25rem;" data-confirm="<?= (int)$editRow['is_active']===1?'Désactiver':'Réactiver' ?> ce compte ?">
                         <input type="hidden" name="csrf_token" value="<?= sanitize($csrfToken) ?>" />
                         <input type="hidden" name="action" value="toggle_active" />
                         <input type="hidden" name="id" value="<?= (int)$editRow['id'] ?>" />
@@ -476,7 +476,7 @@ function roleColor(string $r): string {
                         <p style="font-size:13px;color:var(--c-muted);margin-bottom:.75rem;">
                             La suppression est irréversible. Tous les projets, messages et données liés à ce compte seront supprimés en cascade.
                         </p>
-                        <form method="POST" onsubmit="return confirm('Supprimer définitivement le compte de <?= sanitize($editRow['prenom'].' '.$editRow['nom']) ?> ? Cette action est IRRÉVERSIBLE.');">
+                        <form method="POST" data-confirm="Supprimer définitivement le compte de <?= sanitize($editRow['prenom'].' '.$editRow['nom']) ?> ? Cette action est IRRÉVERSIBLE.">
                             <input type="hidden" name="csrf_token" value="<?= sanitize($csrfToken) ?>" />
                             <input type="hidden" name="action" value="delete" />
                             <input type="hidden" name="id" value="<?= (int)$editRow['id'] ?>" />
@@ -602,12 +602,8 @@ function roleColor(string $r): string {
     </div>
 </div>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
-<script>
-  document.getElementById('btn-menu')?.addEventListener('click', () => {
-    document.getElementById('admin-sidebar')?.classList.toggle('open');
-    document.getElementById('sidebar-overlay')?.classList.toggle('open');
-  });
-</script>
+<script src="/admin/assets/pages/users.js"></script>
 </body>
 </html>

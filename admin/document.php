@@ -427,7 +427,7 @@ body {
     </a>
     <div class="doc-actions-spacer"></div>
     <span class="doc-actions-ref"><?= htmlspecialchars($docLabel) ?> · <?= htmlspecialchars($numDoc) ?></span>
-    <button class="btn-dl" id="btn-dl" onclick="downloadDoc()">
+    <button class="btn-dl" id="btn-dl" data-click="downloadDoc">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -687,40 +687,10 @@ body {
     </div><!-- /document -->
 </div><!-- /page-wrap -->
 
-<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
-<script>
-function downloadDoc() {
-    const el       = document.querySelector('.document');
-    const raw      = '<?= addslashes($docLabel . '-' . $numDoc) ?>';
-    const filename = raw.replace(/[^A-Za-z0-9\-]/g, '-').replace(/-+/g, '-') + '.pdf';
-
-    const btn      = document.getElementById('btn-dl');
-    const origHTML = btn.innerHTML;
-    btn.disabled   = true;
-    btn.classList.add('loading');
-    btn.innerHTML  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Génération…';
-
-    html2pdf()
-        .set({
-            margin:      [12, 16, 12, 16],
-            filename:    filename,
-            image:       { type: 'jpeg', quality: 0.99 },
-            html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
-            jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        })
-        .from(el)
-        .save()
-        .then(() => {
-            btn.disabled = false;
-            btn.classList.remove('loading');
-            btn.innerHTML = origHTML;
-        })
-        .catch(() => {
-            btn.disabled = false;
-            btn.classList.remove('loading');
-            btn.innerHTML = origHTML;
-        });
-}
-</script>
+<?= pageDataScript(['pdfName' => $docLabel . '-' . $numDoc]) ?>
+<!-- html2pdf.js 0.10.1 (MIT) hébergé localement : la CSP n'autorise que 'self' -->
+<script src="/admin/assets/vendor/html2pdf.bundle.min.js"></script>
+<script src="/assets/js/actions.js"></script>
+<script src="/admin/assets/pages/document.js"></script>
 </body>
 </html>

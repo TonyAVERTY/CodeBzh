@@ -175,12 +175,12 @@ $adminInit  = getInitials($user['prenom'], $user['nom']);
                         <?php endif; ?>
                     </div>
                     <?php if (!empty($client['avatar'])): ?>
-                        <form method="POST" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;" onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0">
+                        <form method="POST" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;" class="hover-reveal">
                             <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>" />
                             <input type="hidden" name="action" value="remove_avatar" />
                             <button type="submit" title="Supprimer la photo"
                                 style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;"
-                                onclick="return confirm('Supprimer la photo de profil de ce client ?')">
+                                data-confirm="Supprimer la photo de profil de ce client ?">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </form>
@@ -201,7 +201,7 @@ $adminInit  = getInitials($user['prenom'], $user['nom']);
                         <form method="POST" style="display:inline;">
                             <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>" />
                             <input type="hidden" name="action" value="remove_avatar" />
-                            <button type="submit" class="btn btn-sm" onclick="return confirm('Supprimer la photo de profil de ce client ?')"
+                            <button type="submit" class="btn btn-sm" data-confirm="Supprimer la photo de profil de ce client ?"
                                 style="background:rgba(225,29,72,.1);color:#e11d48;border:1px solid rgba(225,29,72,.25);">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                 Retirer la photo
@@ -259,7 +259,7 @@ $adminInit  = getInitials($user['prenom'], $user['nom']);
                                     <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>" />
                                     <input type="hidden" name="action" value="update_project_status" />
                                     <input type="hidden" name="project_id" value="<?= $proj['id'] ?>" />
-                                    <select name="status" class="form-select" style="padding:4px 8px;font-size:12px;height:auto;" onchange="this.form.submit()">
+                                    <select name="status" class="form-select" style="padding:4px 8px;font-size:12px;height:auto;" data-autosubmit>
                                         <?php foreach (['devis', 'valide', 'en_cours', 'recette', 'livre'] as $s): ?>
                                             <option value="<?= $s ?>" <?= $proj['status'] === $s ? 'selected' : '' ?>><?= getStatusLabel($s) ?></option>
                                         <?php endforeach; ?>
@@ -338,6 +338,7 @@ $adminInit  = getInitials($user['prenom'], $user['nom']);
     </div>
 </main>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
 </body>
 </html>

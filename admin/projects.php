@@ -139,7 +139,7 @@ $view      = $_GET['view'] ?? 'kanban'; // kanban | list
                     </div>
                     <div class="kanban-col-body">
                         <?php foreach ($items as $proj): ?>
-                            <div class="kanban-card" onclick="location.href='/admin/project-detail?id=<?= $proj['id'] ?>'">
+                            <div class="kanban-card" data-href="/admin/project-detail?id=<?= (int)$proj['id'] ?>">
                                 <div class="kanban-card-name"><?= sanitize($proj['nom']) ?></div>
                                 <div class="kanban-card-client"><?= sanitize($proj['client_prenom'] . ' ' . $proj['client_nom']) ?></div>
                                 <div class="kanban-card-meta">
@@ -248,6 +248,7 @@ $view      = $_GET['view'] ?? 'kanban'; // kanban | list
     </div>
 </div>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
 </body>
 </html>

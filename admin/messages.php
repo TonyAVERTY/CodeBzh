@@ -252,7 +252,7 @@ $readByClientIds = $readByClientIds ?? [];
                                     $isImage = str_starts_with($att['mime_type'], 'image/') && $att['mime_type'] !== 'image/svg+xml';
                                 ?>
                                     <?php if ($isImage): ?>
-                                        <div class="msg-image" onclick="openLightbox('/api/attachment?f=<?= sanitize($att['stored_name']) ?>')"><img src="/api/attachment?f=<?= sanitize($att['stored_name']) ?>" alt="<?= sanitize($att['original_name']) ?>" loading="lazy" /></div>
+                                        <div class="msg-image" data-click="openLightbox" data-args="<?= sanitize(json_encode(['/api/attachment?f=' . $att['stored_name']])) ?>"><img src="/api/attachment?f=<?= sanitize($att['stored_name']) ?>" alt="<?= sanitize($att['original_name']) ?>" loading="lazy" /></div>
                                     <?php else: ?>
                                         <a href="/api/attachment?f=<?= sanitize($att['stored_name']) ?>" download="<?= sanitize($att['original_name']) ?>" class="msg-attachment" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><?= sanitize($att['original_name']) ?> (<?= formatFileSize($att['file_size']) ?>)</a>
                                     <?php endif; ?>
@@ -307,20 +307,9 @@ $readByClientIds = $readByClientIds ?? [];
     <?php endif; ?>
 </main>
 
-<script>
-document.getElementById('conv-search')?.addEventListener('input', function() {
-    const term = this.value.toLowerCase();
-    document.querySelectorAll('.conv-item[data-conv-name]').forEach(item => {
-        item.style.display = item.dataset.convName.includes(term) ? '' : 'none';
-    });
-});
-<?php if ($lastMsgTime): ?>
-window._initialLastMsgTime = <?= json_encode($lastMsgTime) ?>;
-<?php endif; ?>
-</script>
+<?= pageDataScript(['lastMsgTime' => $lastMsgTime ?: null]) ?>
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
-<script>
-if (window._initialLastMsgTime) { adminLastMsgTime = window._initialLastMsgTime; }
-</script>
+<script src="/admin/assets/pages/messages.js"></script>
 </body>
 </html>

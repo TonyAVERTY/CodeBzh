@@ -235,6 +235,7 @@ $csrfToken = csrfToken();
     </div>
 </div>
 
+<script src="/assets/js/actions.js"></script>
 <script src="/admin/assets/admin.js"></script>
 </body>
 </html>
