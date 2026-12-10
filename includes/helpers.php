@@ -421,3 +421,18 @@ function rateLimitClear(string $key): void
         error_log('rateLimitClear: ' . $e->getMessage());
     }
 }
+
+/**
+ * Données serveur pour le JavaScript de la page, sans script inline exécutable
+ * (compatible CSP sans 'unsafe-inline'). Lecture côté JS : Actions.pageData().
+ * Les options JSON_HEX_* empêchent toute sortie du bloc via « </script> ».
+ */
+function pageDataScript(array $data, string $id = 'page-data'): string
+{
+    $json = json_encode(
+        $data,
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+    );
+    return '<script type="application/json" id="' . htmlspecialchars($id, ENT_QUOTES) . '">'
+        . ($json === false ? '{}' : $json) . '</script>';
+}
