@@ -29,7 +29,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Token de sécurité invalide. Veuillez recharger la page.';
     } elseif (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Veuillez saisir une adresse e-mail valide.';
+    } elseif (
+        // 3 demandes par adresse ou 10 par IP et par heure
+        rateLimitExceeded('forgot:client:email:' . mb_strtolower($email), 3, 3600)
+        || rateLimitExceeded('forgot:client:ip:' . clientIp(), 10, 3600)
+    ) {
+        // Même réponse que le cas normal (anti-énumération), mais aucun e-mail envoyé
+        $success = true;
     } else {
+        rateLimitHit('forgot:client:email:' . mb_strtolower($email));
+        rateLimitHit('forgot:client:ip:' . clientIp());
         try {
             $pdo  = db();
             $stmt = $pdo->prepare("

@@ -33,6 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Token de sécurité invalide. Veuillez recharger la page.';
     } elseif (empty($identifier) || empty($password)) {
         $error = 'Veuillez remplir tous les champs.';
+    } elseif (
+        // 5 échecs par identifiant ou 30 par IP sur 15 min
+        rateLimitExceeded('login:client:id:' . mb_strtolower($identifier), 5, 900)
+        || rateLimitExceeded('login:client:ip:' . clientIp(), 30, 900)
+    ) {
+        $error = 'Trop de tentatives. Réessayez dans 15 minutes.';
     } else {
         try {
             $pdo  = db();
@@ -49,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!(bool)$user['is_active']) {
                     $error = 'Votre compte est désactivé. Contactez-nous.';
                 } else {
+                    rateLimitClear('login:client:id:' . mb_strtolower($identifier));
                     login((int)$user['id'], $user);
                     $_SESSION['must_change_password'] = (int)$user['must_change_password'];
                     // Le canvas onboarding sur le dashboard gère le changement de MDP et le brief
@@ -56,7 +63,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
             } else {
-                // Délai pour limiter le brute-force
+                // Délai + compteur pour limiter le brute-force
+                rateLimitHit('login:client:id:' . mb_strtolower($identifier));
+                rateLimitHit('login:client:ip:' . clientIp());
                 sleep(1);
                 $error = 'Identifiants incorrects.';
             }

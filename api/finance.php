@@ -13,6 +13,7 @@ require_once dirname(__DIR__) . '/includes/helpers.php';
 
 header('Content-Type: application/json; charset=utf-8');
 requireRole(['developer']); // Marketing n'a pas accès aux finances
+requireSameOrigin();
 
 $pdo    = db();
 $method = $_SERVER['REQUEST_METHOD'];

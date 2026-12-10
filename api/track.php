@@ -40,7 +40,8 @@ $page = substr($page, 0, 255);             // Troncature sécurisée
 
 // IP hashée avec sel aléatoire journalier (pseudo-anonymisation RGPD)
 // La rotation journalière du sel rend le hash non persistant et irréversible
-$ip      = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+// REMOTE_ADDR uniquement : X-Forwarded-For est fourni par le client (falsifiable)
+$ip      = $_SERVER['REMOTE_ADDR'] ?? '';
 // Sel journalier : la concaténation avec la date empêche les correspondances cross-journées
 $daySalt = 'cbzh_' . date('Y-m-d');
 $ip_hash = $ip !== '' ? hash('sha256', $ip . $daySalt) : null;
@@ -58,6 +59,14 @@ if (!empty($_SERVER['HTTP_REFERER'])) {
 try {
     require_once dirname(__DIR__) . '/includes/config.php';
     require_once dirname(__DIR__) . '/includes/db.php';
+    require_once dirname(__DIR__) . '/includes/helpers.php';
+
+    // Anti-pollution des statistiques : 300 visites enregistrées par IP et par heure
+    if (rateLimitExceeded('track:ip:' . $ip, 300, 3600)) {
+        echo json_encode(['ok' => false]);
+        exit;
+    }
+    rateLimitHit('track:ip:' . $ip);
 
     $pdo  = db();
     $stmt = $pdo->prepare(

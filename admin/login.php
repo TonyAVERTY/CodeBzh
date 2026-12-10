@@ -26,6 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Token de sécurité invalide.';
     } elseif (empty($identifier) || empty($password)) {
         $error = 'Veuillez remplir tous les champs.';
+    } elseif (
+        // 5 échecs par identifiant ou 30 par IP sur 15 min
+        rateLimitExceeded('login:admin:id:' . mb_strtolower($identifier), 5, 900)
+        || rateLimitExceeded('login:admin:ip:' . clientIp(), 30, 900)
+    ) {
+        $error = 'Trop de tentatives. Réessayez dans 15 minutes.';
     } else {
         try {
             $pdo  = db();
@@ -42,11 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!(bool)$user['is_active']) {
                     $error = 'Ce compte est désactivé.';
                 } else {
+                    rateLimitClear('login:admin:id:' . mb_strtolower($identifier));
                     login((int)$user['id'], $user);
                     header('Location: /admin/dashboard');
                     exit;
                 }
             } else {
+                rateLimitHit('login:admin:id:' . mb_strtolower($identifier));
+                rateLimitHit('login:admin:ip:' . clientIp());
                 sleep(1);
                 $error = 'Identifiants incorrects.';
             }

@@ -147,44 +147,45 @@ function getStatusColor(string $status): string
 
 /**
  * Vérifie si un type MIME et une extension sont autorisés pour l'upload.
+ *
+ * Liste blanche d'extensions : toute extension absente est refusée
+ * (html, htm, xhtml, shtml, php*, etc.). Pour chaque extension, le MIME
+ * réel détecté par finfo doit correspondre à l'une des valeurs attendues.
  */
 function isAllowedFileType(string $mime, string $ext): bool
 {
     $ext = strtolower(ltrim($ext, '.'));
 
-    // Extensions dangereuses — liste noire absolue
-    $blockedExtensions = [
-        'php', 'phtml', 'php3', 'php4', 'php5', 'php7', 'phar',
-        'sql', 'sh', 'bash', 'py', 'rb', 'pl', 'cgi', 'asp', 'aspx', 'jsp',
-        'exe', 'bat', 'cmd', 'msi', 'jar', 'dll', 'so',
-        'htaccess', 'htpasswd', 'ini', 'config',
+    $office = ['application/vnd.ms-office', 'application/CDFV2', 'application/zip', 'application/octet-stream'];
+
+    $allowed = [
+        'jpg'  => ['image/jpeg'],
+        'jpeg' => ['image/jpeg'],
+        'png'  => ['image/png'],
+        'gif'  => ['image/gif'],
+        'webp' => ['image/webp'],
+        'svg'  => ['image/svg+xml'],
+        'pdf'  => ['application/pdf'],
+        'doc'  => array_merge(['application/msword'], $office),
+        'docx' => array_merge(['application/vnd.openxmlformats-officedocument.wordprocessingml.document'], $office),
+        'xls'  => array_merge(['application/vnd.ms-excel'], $office),
+        'xlsx' => array_merge(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], $office),
+        'ppt'  => array_merge(['application/vnd.ms-powerpoint'], $office),
+        'pptx' => array_merge(['application/vnd.openxmlformats-officedocument.presentationml.presentation'], $office),
+        'txt'  => ['text/plain'],
+        'csv'  => ['text/csv', 'text/plain', 'application/csv'],
+        'json' => ['application/json', 'text/plain'],
+        'zip'  => ['application/zip', 'application/x-zip-compressed', 'application/octet-stream'],
+        'rar'  => ['application/x-rar-compressed', 'application/vnd.rar', 'application/x-rar', 'application/octet-stream'],
+        '7z'   => ['application/x-7z-compressed', 'application/octet-stream'],
+        'mp3'  => ['audio/mpeg'],
+        'wav'  => ['audio/wav', 'audio/x-wav', 'audio/vnd.wave'],
+        'ogg'  => ['audio/ogg', 'video/ogg', 'application/ogg'],
+        'mp4'  => ['video/mp4'],
+        'webm' => ['video/webm', 'audio/webm'],
     ];
 
-    if (in_array($ext, $blockedExtensions, true)) {
-        return false;
-    }
-
-    // Types MIME autorisés — liste blanche
-    $allowedMimes = [
-        'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml',
-        'application/pdf',
-        'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'application/vnd.ms-excel',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'application/vnd.ms-powerpoint',
-        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        'text/plain', 'text/csv',
-        'application/zip',
-        'application/x-rar-compressed', 'application/vnd.rar',
-        'application/x-7z-compressed',
-        'audio/mpeg', 'audio/wav', 'audio/ogg',
-        'video/mp4', 'video/webm', 'video/ogg',
-        'application/json',
-        'application/octet-stream', // fallback générique pour zip, etc.
-    ];
-
-    return in_array($mime, $allowedMimes, true);
+    return isset($allowed[$ext]) && in_array($mime, $allowed[$ext], true);
 }
 
 /**
@@ -327,4 +328,96 @@ function generateUuid(): string
     $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
     $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
     return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Limitation de débit (anti brute-force / anti-spam)
+   Compteurs stockés en base, clés hachées (aucune IP ni e-mail en clair).
+   En cas d'erreur base, on laisse passer (fail-open) pour ne pas bloquer
+   le site : la limite est une protection supplémentaire, pas la seule.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * Retourne l'IP du client telle que vue par le serveur.
+ * REMOTE_ADDR uniquement : X-Forwarded-For est fourni par le client et falsifiable.
+ */
+function clientIp(): string
+{
+    return (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
+
+/**
+ * Crée la table rate_limits si besoin (une fois par requête).
+ */
+function rateLimitEnsureTable(PDO $pdo): void
+{
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS rate_limits (
+            id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            bucket     CHAR(64)        NOT NULL,
+            created_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_bucket_time (bucket, created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=ascii
+    ");
+    $done = true;
+}
+
+/**
+ * Vrai si la clé a atteint $max événements sur les $windowSec dernières secondes.
+ */
+function rateLimitExceeded(string $key, int $max, int $windowSec): bool
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $stmt = $pdo->prepare("
+            SELECT COUNT(*) FROM rate_limits
+            WHERE bucket = ? AND created_at > (NOW() - INTERVAL ? SECOND)
+        ");
+        $stmt->execute([hash('sha256', $key), $windowSec]);
+        return (int)$stmt->fetchColumn() >= $max;
+    } catch (Throwable $e) {
+        error_log('rateLimitExceeded: ' . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * Enregistre un événement pour la clé.
+ */
+function rateLimitHit(string $key): void
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $pdo->prepare("INSERT INTO rate_limits (bucket) VALUES (?)")
+            ->execute([hash('sha256', $key)]);
+
+        // Purge occasionnelle des entrées de plus de 24 h
+        if (random_int(1, 100) === 1) {
+            $pdo->exec("DELETE FROM rate_limits WHERE created_at < (NOW() - INTERVAL 1 DAY)");
+        }
+    } catch (Throwable $e) {
+        error_log('rateLimitHit: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Remet à zéro le compteur d'une clé (ex. après une connexion réussie).
+ */
+function rateLimitClear(string $key): void
+{
+    try {
+        $pdo = db();
+        rateLimitEnsureTable($pdo);
+        $pdo->prepare("DELETE FROM rate_limits WHERE bucket = ?")
+            ->execute([hash('sha256', $key)]);
+    } catch (Throwable $e) {
+        error_log('rateLimitClear: ' . $e->getMessage());
+    }
 }

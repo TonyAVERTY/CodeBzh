@@ -122,7 +122,9 @@ $nextDocNum = function(string $type) use ($pdo): string {
         default    => 'CB',
     };
     $year  = date('Y');
-    $count = (int)$pdo->query("SELECT COUNT(*) FROM finances WHERE type='$type' AND YEAR(created_at)=$year")->fetchColumn();
+    $stmt  = $pdo->prepare("SELECT COUNT(*) FROM finances WHERE type = ? AND YEAR(created_at) = ?");
+    $stmt->execute([$type, $year]);
+    $count = (int)$stmt->fetchColumn();
     return sprintf('%s-%s-%03d', $prefix, $year, $count + 1);
 };
 

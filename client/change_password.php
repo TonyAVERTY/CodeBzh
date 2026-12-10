@@ -49,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ")->execute([$hash, $userId]);
 
             // Mettre à jour la session
+            refreshPasswordFingerprint($hash);
             $_SESSION['must_change_password'] = 0;
 
             header('Location: /client/onboarding');

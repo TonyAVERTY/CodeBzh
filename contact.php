@@ -55,6 +55,17 @@ if (!empty($errors)) {
     jsonResponse(['success' => false, 'message' => implode(' ', $errors)], 422);
 }
 
+// Anti-spam : chaque envoi crée un compte et déclenche des e-mails.
+// 5 envois par IP et par heure, 3 par adresse e-mail et par jour.
+if (
+    rateLimitExceeded('contact:ip:' . clientIp(), 5, 3600)
+    || rateLimitExceeded('contact:email:' . mb_strtolower($email), 3, 86400)
+) {
+    jsonResponse(['success' => false, 'message' => 'Trop de demandes envoyées. Réessayez plus tard ou écrivez-nous directement.'], 429);
+}
+rateLimitHit('contact:ip:' . clientIp());
+rateLimitHit('contact:email:' . mb_strtolower($email));
+
 // Traitement en base de données
 try {
     $pdo = db();

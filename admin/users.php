@@ -26,6 +26,7 @@ $initials = getInitials($user['prenom'], $user['nom']);
 $pdo      = db();
 $success  = '';
 $error    = '';
+$shownPassword = ''; // mot de passe généré, affiché une seule fois (échappé à l'affichage)
 
 $VALID_ROLES = ['client', 'marketing', 'developer'];
 
@@ -141,7 +142,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $hash = hashPassword($newPassword);
                     $stmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
                     $stmt->execute([$hash, $targetId]);
-                    $success = "Mot de passe mis à jour pour {$target['prenom']} {$target['nom']}." . ($generate ? " Nouveau mot de passe : <strong>{$newPassword}</strong> (notez-le, il ne sera plus affiché)." : '');
+                    if ($targetId === $user['id']) { refreshPasswordFingerprint($hash); }
+                    $success = "Mot de passe mis à jour pour {$target['prenom']} {$target['nom']}.";
+                    if ($generate) { $shownPassword = $newPassword; }
                 }
 
                 elseif ($action === 'change_role') {
@@ -230,7 +233,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $stmt = $pdo->prepare("INSERT INTO users (username, email, password_hash, role, prenom, nom, phone, company, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)");
                         $stmt->execute([$username, $email, $hash, $role, $prenom, $nom, $phone ?: null, $company ?: null]);
                     }
-                    $success = "Compte créé : {$prenom} {$nom} ({$role}). Mot de passe : <strong>{$password}</strong> (notez-le)." ;
+                    $success = "Compte créé : {$prenom} {$nom} ({$role}).";
+                    $shownPassword = $password;
                 }
 
                 else {
@@ -359,7 +363,7 @@ function roleColor(string $r): string {
             <button class="btn btn-primary" data-modal="modal-new-user">+ Nouveau compte</button>
         </div>
 
-        <?php if ($success): ?><div class="alert alert-success"><?= $success ?></div><?php endif; ?>
+        <?php if ($success): ?><div class="alert alert-success"><?= sanitize($success) ?><?php if ($shownPassword !== ''): ?> Mot de passe : <strong><?= sanitize($shownPassword) ?></strong> (notez-le, il ne sera plus affiché).<?php endif; ?></div><?php endif; ?>
         <?php if ($error):   ?><div class="alert alert-error"><?= sanitize($error) ?></div><?php endif; ?>
 
         <?php if ($activeDevs <= 1): ?>

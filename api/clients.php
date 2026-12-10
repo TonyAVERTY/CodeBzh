@@ -14,6 +14,7 @@ require_once dirname(__DIR__) . '/includes/email.php';
 
 header('Content-Type: application/json; charset=utf-8');
 requireRole(['developer', 'marketing']);
+requireSameOrigin();
 
 $user   = currentUser();
 $pdo    = db();

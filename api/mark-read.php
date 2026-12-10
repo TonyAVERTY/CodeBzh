@@ -13,6 +13,7 @@ require_once dirname(__DIR__) . '/includes/helpers.php';
 
 header('Content-Type: application/json; charset=utf-8');
 requireLogin();
+requireSameOrigin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(['success' => false, 'message' => 'Méthode non autorisée.'], 405);
